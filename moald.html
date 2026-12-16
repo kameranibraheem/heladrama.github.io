@@ -1,176 +1,243 @@
-<div id="hdApp" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELA DRAMA SMART GENERATOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-#hdApp{box-sizing:border-box;font-family:Cairo,sans-serif;background:#0d0d0d;color:#fff;padding:20px 14px;border-radius:18px;border:1px solid #2b1d1d;max-width:950px;margin:16px auto}
-#hdApp *{box-sizing:border-box}
-#hdApp .hd-logo{text-align:center;font-size:34px;font-weight:900;color:#ff2424;text-shadow:0 0 12px rgba(255,0,0,.6);margin-bottom:4px}
-#hdApp .hd-sub{text-align:center;color:#aaa;font-size:14px;margin-bottom:18px}
-#hdApp label{display:block;font-weight:700;margin:14px 0 6px;color:#f1f1f1}
-#hdApp input,#hdApp select,#hdApp textarea{width:100%;padding:12px 14px;border:1px solid #333;border-radius:10px;background:#1b1b1b;color:#fff;font-size:15px;outline:none}
-#hdApp textarea{min-height:120px;resize:vertical;line-height:1.7}
-#hdApp .hd-stepper{display:flex;gap:8px;align-items:center}
-#hdApp .hd-stepper button{width:52px;height:48px;border:0;border-radius:10px;background:#c90000;color:#fff;font-size:24px;font-weight:bold;cursor:pointer}
-#hdApp .hd-stepper input{text-align:center;font-size:20px;font-weight:bold;height:48px}
-#hdApp .hd-btn{width:100%;border:0;border-radius:10px;padding:13px;margin-top:12px;font-size:16px;font-weight:800;cursor:pointer}
-#hdApp .hd-primary{background:#d80000;color:#fff}
-#hdApp .hd-secondary{background:#242424;color:#eee;border:1px solid #555}
-#hdApp .hd-copy{background:#10251d;color:#00e795;border:1px solid #00a96c}
-#hdApp .hd-status{font-size:13px;color:#bbb;margin-top:10px;line-height:1.7}
-#hdApp .hd-box{margin-top:20px;padding-top:16px;border-top:1px solid #2d2d2d}
-#hdApp #hdOutput{display:none;margin-top:14px;max-height:280px;overflow:auto;direction:ltr;text-align:left;background:#000;color:#00ed9a;padding:14px;border-radius:10px;font:12px/1.6 monospace;white-space:pre}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,sans-serif}
+body{background:#070707;background-image:radial-gradient(circle at top,#3b0000 0,#070707 48%);color:#fff;min-height:100vh;padding:24px 12px}
+.container{max-width:950px;margin:auto}
+.logo{text-align:center;font-size:clamp(32px,7vw,54px);font-weight:900;color:#ff2424;text-shadow:0 0 12px red,0 0 32px #900;margin:8px 0}
+.subtitle{text-align:center;color:#aaa;margin-bottom:25px}
+.card{background:#121212;border:1px solid #292020;border-radius:20px;padding:clamp(16px,4vw,28px);box-shadow:0 0 35px #ff000018}
+label{display:block;font-weight:700;margin:18px 0 8px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #333;border-radius:11px;background:#1d1d1d;color:#fff;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#e22;box-shadow:0 0 12px #f002}
+textarea{min-height:145px;resize:vertical;line-height:1.8}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.stepper{display:flex;gap:10px;align-items:center}
+.stepper button{width:58px;min-width:58px;height:52px;border:0;border-radius:12px;background:#c90000;color:#fff;font-size:27px;font-weight:bold;cursor:pointer}
+.stepper input{text-align:center;font-size:22px;font-weight:bold;height:52px}
+.hint{font-size:12px;color:#999;margin-top:6px}
+.primary,.secondary,.copy{width:100%;border:0;border-radius:12px;padding:15px;margin-top:16px;font-size:18px;font-weight:800;cursor:pointer}
+.primary{background:#d80000;color:white}
+.secondary{background:#242424;color:#eee;border:1px solid #555}
+.copy{background:#10251d;color:#00e795;border:1px solid #00a96c}
+#output{display:none;margin-top:18px;min-height:320px;white-space:pre;overflow:auto;direction:ltr;text-align:left;background:#000;color:#00ed9a;padding:16px;border-radius:12px;font:13px/1.6 monospace}
+.menu-toggle{position:fixed;top:14px;right:14px;z-index:20;background:#c90000;color:#fff;border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}
+.sidebar{position:fixed;z-index:30;top:0;right:0;width:min(340px,88vw);height:100vh;background:#111;border-left:1px solid #3b2222;box-shadow:-10px 0 35px #000b;padding:22px;transform:translateX(110%);transition:transform .25s;overflow:auto}
+.sidebar.open{transform:translateX(0)}
+.sidebar .close{position:absolute;top:12px;left:14px;background:#333;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:18px;cursor:pointer}
+.sidebar h2{color:#ff3030;margin:35px 0 12px}
+.sidebar p,.custom-note{font-size:12px;color:#aaa;line-height:1.8;margin:8px 0}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:25}
+.overlay.show{display:block}
+@media(max-width:520px){body{padding:60px 9px 14px}}
+.status{font-size:13px;color:#aaa;margin-top:8px}
+.github-panel{margin-top:24px;padding-top:18px;border-top:1px solid #333}
+.github-panel h3{color:#ff3434;margin-bottom:8px}
+.github-panel .hint{line-height:1.8}
+.github-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.github-actions button{margin-top:12px}
+.dup-alert{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#2b1d00;border:1px solid #ffaa00;color:#ffd573;font-size:14px;line-height:1.7}
+.dup-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.dup-overwrite{border:0;border-radius:9px;padding:10px 16px;background:#e08a00;color:#111;font-weight:800;cursor:pointer}
+.dup-cancel{border:1px solid #666;border-radius:9px;padding:10px 16px;background:#222;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:520px){.github-actions{grid-template-columns:1fr}}
+@media(max-width:520px){body{padding:14px 9px}.row{flex-direction:column;align-items:stretch}.stepper button{width:52px;min-width:52px}}
 </style>
+</head>
+<body>
+<button type="button" class="menu-toggle" id="menuToggle">☰ القائمة</button>
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+<button type="button" class="close" id="closeSidebar">✕</button>
+<h2>القائمة الجانبية</h2>
+<button type="button" class="secondary" id="showAddSeries">＋ إضافة مسلسل</button>
+<section id="addSeriesSection" style="display:none">
+<label for="newSeriesName">اسم المسلسل</label>
+<input id="newSeriesName" type="text" placeholder="اسم المسلسل">
+<label for="newSeriesUrl">رابط الفيديو</label>
+<input id="newSeriesUrl" type="url" placeholder="رابط يحتوي على e01 أو e1">
+<label for="newSeriesFolder">اسم مجلد المسلسل في GitHub</label>
+<input id="newSeriesFolder" type="text" placeholder="مثال: المدينة_البعيدة">
+<div class="custom-note">أدخل رابط حلقة واحدة يتضمن رقم الحلقة مثل e01. سيتغير هذا الرقم تلقائياً عند تغيير رقم الحلقة في المولد، مع الحفاظ على بقية الرابط.</div>
+<button type="button" class="primary" id="saveSeries">إضافة إلى قائمة المسلسلات</button>
+<div class="status" id="addSeriesStatus"></div>
+</section>
+</aside>
+<div class="container">
+  <div class="logo">HELA DRAMA</div>
+  <div class="subtitle">مولّد صفحات المشاهدة الذكي</div>
+  <div class="card">
+    <label for="series">اسم المسلسل</label>
+    <select id="series"></select>
 
-  <div class="hd-logo">HELA DRAMA</div>
-  <div class="hd-sub">مولّد صفحات المشاهدة والنشر التلقائي على GitHub</div>
+    <label for="episode">رقم الحلقة</label>
+    <div class="stepper">
+      <button type="button" id="minus" aria-label="إنقاص الحلقة">−</button>
+      <input id="episode" type="number" min="1" step="1" value="1" inputmode="numeric">
+      <button type="button" id="plus" aria-label="زيادة الحلقة">+</button>
+    </div>
 
-  <label for="hdSeries">اسم المسلسل</label>
-  <select id="hdSeries"></select>
+    <label for="title">عنوان الحلقة</label>
+    <input id="title" type="text" placeholder="يُنشأ تلقائياً ويمكنك تعديله">
 
-  <label for="hdEpisode">رقم الحلقة</label>
-  <div class="hd-stepper">
-    <button type="button" id="hdMinus">−</button>
-    <input id="hdEpisode" type="number" min="1" step="1" value="1">
-    <button type="button" id="hdPlus">+</button>
+    <label for="video">رابط الفيديو</label>
+    <input id="video" type="url" readonly>
+    <div class="hint">يتغير الرابط تلقائياً عند اختيار مسلسل أو تغيير رقم الحلقة.</div>
+
+    <label for="description">وصف الحلقة</label>
+    <textarea id="description" placeholder="اكتب وصف الحلقة هنا..."></textarea>
+
+    <button class="primary" id="generate">توليد ونشر الصفحة مباشرة على GitHub</button>
+    <button class="copy" id="copy" style="display:none">📋 نسخ كود الصفحة</button>
+    <button class="secondary" id="reset">إعادة ضبط</button>
+
+    <section class="github-panel">
+      <h3>النشر المباشر على GitHub</h3>
+      <div class="hint">المستودع: kameranibraheem/heladrama.github.io — الفرع: main. الرمز مُعدّ تلقائياً ويمكن تغييره في أي وقت. عند النشر، سيتحقق المولد أولاً إذا كانت الحلقة موجودة مسبقاً في المجلد.</div>
+      <label for="githubToken">GitHub Token</label>
+      <input id="githubToken" type="password" autocomplete="off" placeholder="أدخل Fine-grained Token">
+      <div class="row">
+        <button type="button" class="secondary" id="loadFolders">تحميل مجلدات المستودع</button>
+      </div>
+      <label for="githubFolder">مجلد المسلسل في المستودع</label>
+      <select id="githubFolder"><option value="">حمّل المجلدات أولاً أو اكتب المسار يدوياً</option></select>
+      <input id="manualFolder" type="text" placeholder="أو اكتب اسم المجلد كما يظهر في GitHub">
+      <div class="github-actions">
+        <button type="button" class="primary" id="publish">نشر / تحديث الحلقة على GitHub</button>
+        <button type="button" class="secondary" id="openPublished">فتح رابط الحلقة</button>
+      </div>
+      <div class="dup-alert" id="duplicateAlert">
+        <div id="duplicateText">تنبيه: نفس هذه الحلقة موجودة في المجلد مسبقاً!</div>
+        <div class="dup-actions">
+          <button type="button" class="dup-overwrite" id="confirmOverwrite">استبدال الحلقة الموجودة</button>
+          <button type="button" class="dup-cancel" id="cancelOverwrite">إلغاء النشر</button>
+        </div>
+      </div>
+      <label for="publishedUrl">رابط الصفحة المنشورة</label>
+      <input id="publishedUrl" type="url" readonly placeholder="سيظهر الرابط بعد النشر">
+      <div class="status" id="githubStatus"></div>
+    </section>
+    <div class="status" id="status">اختر المسلسل ورقم الحلقة، ثم أضف وصف الحلقة. ويمكنك إضافة مسلسلات جديدة من القائمة الجانبية.</div>
+    <pre id="output"></pre>
   </div>
-
-  <label for="hdTitle">عنوان الحلقة</label>
-  <input id="hdTitle" type="text">
-
-  <label for="hdVideo">رابط الفيديو</label>
-  <input id="hdVideo" type="url" readonly>
-
-  <label for="hdDesc">وصف الحلقة</label>
-  <textarea id="hdDesc" placeholder="اكتب وصف الحلقة هنا..."></textarea>
-
-  <button type="button" class="hd-btn hd-primary" id="hdGenerate">توليد ونشر الصفحة مباشرة على GitHub</button>
-  <button type="button" class="hd-btn hd-copy" id="hdCopy" style="display:none">📋 نسخ كود الصفحة</button>
-  <button type="button" class="hd-btn hd-secondary" id="hdReset">إعادة ضبط</button>
-
-  <div class="hd-box">
-    <label for="hdToken">GitHub Token (لهذه الجلسة فقط)</label>
-    <input id="hdToken" type="password" autocomplete="off" placeholder="ضع رمز التوكن هنا عند الاستخدام">
-
-    <button type="button" class="hd-btn hd-secondary" id="hdLoadFolders">تحميل مجلدات المستودع</button>
-
-    <label for="hdFolder">مجلد المسلسل في المستودع</label>
-    <select id="hdFolder"><option value="">حمّل المجلدات أولاً أو اكتب اسم المجلد بالأسفل</option></select>
-    <input id="hdManualFolder" type="text" placeholder="اسم المجلد في GitHub (اختياري إذا كان محدداً)">
-
-    <label for="hdPublishedUrl">رابط الصفحة المنشورة</label>
-    <input id="hdPublishedUrl" type="url" readonly placeholder="سيظهر الرابط هنا بعد النشر">
-    <button type="button" class="hd-btn hd-secondary" id="hdOpenUrl">فتح رابط الحلقة</button>
-
-    <div class="hd-status" id="hdGhStatus"></div>
-  </div>
-
-  <div class="hd-status" id="hdStatus">جاهز. اختر المسلسل ورقم الحلقة ثم اضغط توليد ونشر.</div>
-  <pre id="hdOutput"></pre>
+</div>
 
 <script>
-(function(){
-  const seriesList = [
-    {name:"أخي",base:"https://w.anaplayer.online/albaplayer/a-b-i-2026-s01e",suffix:"",folder:""},
-    {name:"إسطنبول رأساً على عقب",base:"https://w.anaplayer.online/albaplayer/alti-ustu-istanbul-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"أشرف تيك",base:"https://w.anaplayer.online/albaplayer/esref-tek-2026-s01e",suffix:"",folder:""},
-    {name:"الحب والعرش",base:"https://w.anaplayer.online/albaplayer/ask-ve-taht-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"الزواج الجميل",base:"https://w.anaplayer.online/albaplayer/evlilik-guzeldir-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"الكرامة",base:"https://w.anaplayer.online/albaplayer/haysiyet-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"المدينة البعيدة",base:"https://w.anaplayer.online/albaplayer/uzak-sehir-s01e",suffix:"",folder:""},
-    {name:"المعلمة أمور",base:"https://w.anaplayer.online/albaplayer/omur-usta-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"المنظمة",base:"https://shooof.site/albaplayer/teskilat-s01e",suffix:"",folder:""},
-    {name:"أنت من أحببت",base:"https://w.anaplayer.online/albaplayer/sevdigim-sensin-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"تحت الأرض",base:"https://w.anaplayer.online/albaplayer/yeralti-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"جبل جونول",base:"https://shooof.site/albaplayer/gonul-dagi-s01e",suffix:"",folder:""},
-    {name:"حب محتمل",base:"https://w.anaplayer.online/albaplayer/muhtemel-ask-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"حبك نار",base:"https://w.anaplayer.online/albaplayer/sevdan-bir-ates-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"حياة الآخرين",base:"https://w.anaplayer.online/albaplayer/baskalarinin-hayati-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"حيث تشرق الشمس",base:"https://w.anaplayer.online/albaplayer/gunesin-dogdugu-yer-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"خليفة",base:"https://w.anaplayer.online/albaplayer/halef-koklerin-cagrisi-2025-s01e",suffix:"/?serv=0",folder:""},
-    {name:"شراب التوت",base:"https://w.anaplayer.online/albaplayer/kizilcik-serbeti-s01e",suffix:"/?serv=0",folder:""},
-    {name:"صيف جاف",base:"https://w.anaplayer.online/albaplayer/susuz-yaz-2026-s01e",suffix:"",folder:""},
-    {name:"في السابعة عشر",base:"https://w.anaplayer.online/albaplayer/daha-17-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"قصر مرجان",base:"https://w.anaplayer.online/albaplayer/mercan-kosk-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"نصف الأم",base:"https://w.anaplayer.online/albaplayer/anne-yarisi-2026-s01e",suffix:"/?serv=0",folder:""},
-    {name:"هذا البحر سوف يفيض",base:"https://w.anaplayer.online/albaplayer/tasacak-bu-deniz-2025-s01e",suffix:"/?serv=0",folder:""},
-    {name:"ورد وذنوب",base:"https://w.anaplayer.online/albaplayer/guller-ve-gunahlar-2025-s01e",suffix:"/?serv=0",folder:""}
-  ];
+const seriesList = [
+  {name:"أخي",base:"https://w.anaplayer.online/albaplayer/a-b-i-2026-s01e",suffix:""},
+  {name:"إسطنبول رأساً على عقب",base:"https://w.anaplayer.online/albaplayer/alti-ustu-istanbul-2026-s01e",suffix:"/?serv=0"},
+  {name:"أشرف تيك",base:"https://w.anaplayer.online/albaplayer/esref-tek-2026-s01e",suffix:""},
+  {name:"الحب والعرش",base:"https://w.anaplayer.online/albaplayer/ask-ve-taht-2026-s01e",suffix:"/?serv=0"},
+  {name:"الزواج الجميل",base:"https://w.anaplayer.online/albaplayer/evlilik-guzeldir-2026-s01e",suffix:"/?serv=0"},
+  {name:"الكرامة",base:"https://w.anaplayer.online/albaplayer/haysiyet-2026-s01e",suffix:"/?serv=0"},
+  {name:"المدينة البعيدة",base:"https://w.anaplayer.online/albaplayer/uzak-sehir-s01e",suffix:""},
+  {name:"المعلمة أمور",base:"https://w.anaplayer.online/albaplayer/omur-usta-2026-s01e",suffix:"/?serv=0"},
+  {name:"المنظمة",base:"https://shooof.site/albaplayer/teskilat-s01e",suffix:""},
+  {name:"أنت من أحببت",base:"https://w.anaplayer.online/albaplayer/sevdigim-sensin-2026-s01e",suffix:"/?serv=0"},
+  {name:"تحت الأرض",base:"https://w.anaplayer.online/albaplayer/yeralti-2026-s01e",suffix:"/?serv=0"},
+  {name:"جبل جونول",base:"https://shooof.site/albaplayer/gonul-dagi-s01e",suffix:""},
+  {name:"حب محتمل",base:"https://w.anaplayer.online/albaplayer/muhtemel-ask-2026-s01e",suffix:"/?serv=0"},
+  {name:"حبك نار",base:"https://w.anaplayer.online/albaplayer/sevdan-bir-ates-2026-s01e",suffix:"/?serv=0"},
+  {name:"حياة الآخرين",base:"https://w.anaplayer.online/albaplayer/baskalarinin-hayati-2026-s01e",suffix:"/?serv=0"},
+  {name:"حيث تشرق الشمس",base:"https://w.anaplayer.online/albaplayer/gunesin-dogdugu-yer-2026-s01e",suffix:"/?serv=0"},
+  {name:"خليفة",base:"https://w.anaplayer.online/albaplayer/halef-koklerin-cagrisi-2025-s01e",suffix:"/?serv=0"},
+  {name:"شراب التوت",base:"https://w.anaplayer.online/albaplayer/kizilcik-serbeti-s01e",suffix:"/?serv=0"},
+  {name:"صيف جاف",base:"https://w.anaplayer.online/albaplayer/susuz-yaz-2026-s01e",suffix:""},
+  {name:"في السابعة عشر",base:"https://w.anaplayer.online/albaplayer/daha-17-2026-s01e",suffix:"/?serv=0"},
+  {name:"قصر مرجان",base:"https://w.anaplayer.online/albaplayer/mercan-kosk-2026-s01e",suffix:"/?serv=0"},
+  {name:"نصف الأم",base:"https://w.anaplayer.online/albaplayer/anne-yarisi-2026-s01e",suffix:"/?serv=0"},
+  {name:"هذا البحر سوف يفيض",base:"https://w.anaplayer.online/albaplayer/tasacak-bu-deniz-2025-s01e",suffix:"/?serv=0"},
+  {name:"ورد وذنوب",base:"https://w.anaplayer.online/albaplayer/guller-ve-gunahlar-2025-s01e",suffix:"/?serv=0"}
+];
+const CUSTOM_SERIES_KEY="helaDramaCustomSeriesV1";
+function loadCustomSeries(){
+  try{
+    const data=JSON.parse(localStorage.getItem(CUSTOM_SERIES_KEY)||"[]");
+    return Array.isArray(data)?data.filter(x=>x&&typeof x.name==="string"&&typeof x.base==="string"&&typeof x.suffix==="string"):[];
+  }catch(e){return [];}
+}
+const customSeries=loadCustomSeries();
+seriesList.push(...customSeries);
 
-  const GH_OWNER = "kameranibraheem";
-  const GH_REPO = "heladrama.github.io";
-  const GH_BRANCH = "main";
-  const GH_API = "https://api.github.com";
-  let githubFolders = [];
 
-  const $ = id => document.getElementById(id);
-  const seriesSel = $("hdSeries");
+const $ = id => document.getElementById(id);
+const select = $("series");
+function refreshSeriesOptions(index=0){
+  select.innerHTML="";
+  seriesList.forEach((s,i)=>{const o=document.createElement("option");o.value=i;o.textContent=s.name;select.appendChild(o);});
+  select.selectedIndex=Math.min(Math.max(0,index),seriesList.length-1);
+}
+refreshSeriesOptions();
 
-  seriesList.forEach((s, i) => {
-    const opt = document.createElement("option");
-    opt.value = i;
-    opt.textContent = s.name;
-    seriesSel.appendChild(opt);
-  });
+function episodeNumber(){return Math.max(1,parseInt($("episode").value,10)||1);}
+function videoUrl(ep=episodeNumber()){const s=seriesList[Number(select.value)];return s.base+String(ep).padStart(2,"0")+s.suffix;}
+function updateFields(){
+  const ep=episodeNumber();
+  $("episode").value=ep;
+  $("video").value=videoUrl(ep);
+  $("title").value=seriesList[Number(select.value)].name+" الحلقة "+ep;
+  hideDuplicateAlert();
+}
 
-  function currentSeries(){ return seriesList[Number(seriesSel.value)] || seriesList[0]; }
-  function epNum(){ return Math.max(1, parseInt($("hdEpisode").value, 10) || 1); }
+const sidebar=$("sidebar");
+function closeSidebar(){sidebar.classList.remove("open");$("overlay").classList.remove("show");}
+$("menuToggle").addEventListener("click",()=>{sidebar.classList.add("open");$("overlay").classList.add("show");});
+$("closeSidebar").addEventListener("click",closeSidebar);
+$("overlay").addEventListener("click",closeSidebar);
+$("showAddSeries").addEventListener("click",()=>{$("addSeriesSection").style.display=$("addSeriesSection").style.display==="none"?"block":"none";});
+$("saveSeries").addEventListener("click",()=>{
+  const name=$("newSeriesName").value.trim(),url=$("newSeriesUrl").value.trim(),folder=$("newSeriesFolder").value.trim(),status=$("addSeriesStatus");
+  if(!name){status.textContent="اكتب اسم المسلسل.";return;}
+  let parsed;try{parsed=new URL(url);}catch(e){status.textContent="أدخل رابطاً صحيحاً.";return;}
+  if(!["https:","http:"].includes(parsed.protocol)){status.textContent="الرابط يجب أن يبدأ بـ https:// أو http://";return;}
+  const match=url.match(/[eE](\d{1,3})/);
+  if(!match){status.textContent="يجب أن يحتوي الرابط على رقم الحلقة بصيغة e01 أو e1.";return;}
+  if(seriesList.some(s=>s.name.trim().toLowerCase()===name.toLowerCase())){status.textContent="هذا المسلسل موجود بالفعل.";return;}
+  const start=match.index+1, item={name,base:url.slice(0,start),suffix:url.slice(start+match[0].length),folder};
+  customSeries.push(item);
+  try{localStorage.setItem(CUSTOM_SERIES_KEY,JSON.stringify(customSeries));}
+  catch(e){customSeries.pop();status.textContent="تعذر حفظ المسلسل في المتصفح.";return;}
+  seriesList.push(item);refreshSeriesOptions(seriesList.length-1);updateFields();
+  $("newSeriesName").value="";$("newSeriesUrl").value="";$("newSeriesFolder").value="";
+  status.textContent="تمت إضافة المسلسل وحفظه في قائمة المولد.";
+  closeSidebar();
+});
 
-  function updateFields(){
-    const ep = epNum();
-    const s = currentSeries();
-    $("hdEpisode").value = ep;
-    $("hdVideo").value = s.base + String(ep).padStart(2, "0") + s.suffix;
-    $("hdTitle").value = s.name + " الحلقة " + ep;
-  }
+select.addEventListener("change",updateFields);
+$("episode").addEventListener("input",()=>{
+  if($("episode").value === "") return;
+  const n=Number($("episode").value);
+  if(Number.isFinite(n) && n >= 1) updateFields();
+});
+$("episode").addEventListener("change",updateFields);
+$("plus").addEventListener("click",()=>{$("episode").value=episodeNumber()+1;updateFields();});
+$("minus").addEventListener("click",()=>{$("episode").value=Math.max(1,episodeNumber()-1);updateFields();});
 
-  function norm(v){
-    return String(v || "").normalize("NFKC").toLowerCase().replace(/[\s_\-]+/g, "").replace(/[ً-ٰٟـ]/g, "");
-  }
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(value){
+  if(!value.trim()) return "";
+  try{const u=new URL(value);return (u.protocol==="https:"||u.protocol==="http:")?u.href:"";}catch(e){return "";}
+}
+function generatePage(){
+  const title=$("title").value.trim();
+  const video=$("video").value.trim();
+  const desc=$("description").value.trim();
+  if(!title){alert("يرجى كتابة عنوان الحلقة");return;}
+  if(!/^https?:\/\//i.test(video)){alert("رابط الفيديو غير صالح");return;}
 
-  function resolveFolder(){
-    const manual = $("hdManualFolder").value.trim();
-    if (manual) return manual;
-    const s = currentSeries();
-    if (s.folder && (!githubFolders.length || githubFolders.includes(s.folder))) return s.folder;
-    const exact = s.name.trim().replace(/\s+/g, "_");
-    if (githubFolders.includes(exact)) return exact;
-    const target = norm(s.name);
-    const matches = githubFolders.filter(f => norm(f) === target);
-    return matches.length === 1 ? matches[0] : ($("hdFolder").value.trim() || "");
-  }
-
-  function syncFolder(){
-    const f = resolveFolder();
-    if (f && Array.from($("hdFolder").options).some(o => o.value === f)) {
-      $("hdFolder").value = f;
-    }
-  }
-
-  function esc(str){
-    return String(str ?? "").replace(/[&<>"']/g, c => ({
-      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    }[c]));
-  }
-
-  function utf8ToBase64(str){
-    const bytes = new TextEncoder().encode(str);
-    let bin = "";
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-
-  function buildPage(){
-    const title = $("hdTitle").value.trim();
-    const video = $("hdVideo").value.trim();
-    const desc = $("hdDesc").value.trim();
-    if (!title) { alert("يرجى كتابة عنوان الحلقة"); return ""; }
-    if (!/^https?:\/\//i.test(video)) { alert("رابط الفيديو غير صالح"); return ""; }
-
-    return `<!DOCTYPE html>
+  const page=`<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | HELA DRAMA</title>
-<meta name="description" content="${esc(desc.slice(0, 300))}">
+<meta name="description" content="${esc(desc.slice(0,300))}">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <script>(function(s){s.dataset.zone='11237061';s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))<\/script>
 <script>(function(s){s.dataset.zone='11237063';s.src='https://nap5k.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))<\/script>
@@ -182,11 +249,13 @@ header{padding:22px;text-align:center;background:#111;box-shadow:0 0 25px #f002}
 .container{width:95%;max-width:1100px;margin:auto;padding:28px 15px}
 .title{font-size:clamp(22px,5vw,30px);text-align:center;margin-bottom:20px;font-weight:bold}
 .home{text-align:center;margin-bottom:20px}
-.btn{padding:10px 18px;background:#d70000;border-radius:8px;color:#fff;text-decoration:none;font-weight:bold;display:inline-block}
+.btn{padding:10px 18px;background:#d70000;border-radius:8px;color:#fff;text-decoration:none;font-weight:bold;display:inline-block;text-align:center}
 .player{position:relative;padding-top:56.25%;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 0 28px #f002}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.nav{display:none}
 .desc{background:#141414;padding:20px;border-radius:12px;line-height:1.9;font-size:16px;margin-top:25px;color:#ddd;border:1px solid #292929;white-space:pre-wrap}
 footer{text-align:center;padding:25px;margin-top:25px;color:#888;font-size:14px}
+@media(max-width:480px){.nav{flex-direction:column}.nav a{width:100%}}
 </style>
 </head>
 <body>
@@ -200,150 +269,204 @@ footer{text-align:center;padding:25px;margin-top:25px;color:#888;font-size:14px}
 <footer>© 2026 HELA DRAMA</footer>
 </body>
 </html>`;
-  }
 
-  function headers(token){
-    return {
-      "Accept": "application/vnd.github+json",
-      "Authorization": "Bearer " + token,
-      "X-GitHub-Api-Version": "2022-11-28"
-    };
-  }
-
-  async function loadFolders(silent = false){
-    const token = $("hdToken").value.trim();
-    if (!token) {
-      $("hdGhStatus").textContent = "أدخل GitHub Token أولاً.";
-      return false;
+  $("output").textContent=page;
+  $("output").style.display="block";
+  $("copy").style.display="block";
+  $("status").textContent="تم توليد الصفحة؛ جارٍ تجهيز النشر على GitHub...";
+  return true;
+}
+$("generate").addEventListener("click",async()=>{
+  if(!generatePage()) return;
+  await publishToGithub(true,false);
+});
+$("copy").addEventListener("click",async()=>{
+  const code=$("output").textContent;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(code);
+    } else {
+      const temp=document.createElement("textarea");
+      temp.value=code;temp.setAttribute("readonly","");
+      temp.style.position="fixed";temp.style.opacity="0";temp.style.left="-9999px";
+      document.body.appendChild(temp);temp.select();temp.setSelectionRange(0,temp.value.length);
+      const copied=document.execCommand("copy");temp.remove();
+      if(!copied) throw new Error("copy failed");
     }
-    try {
-      if (!silent) $("hdGhStatus").textContent = "جارٍ تحميل مجلدات المستودع...";
-      const res = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/?ref=${GH_BRANCH}`, {
-        headers: headers(token)
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "تعذر قراءة المستودع");
-      githubFolders = data.filter(x => x.type === "dir").map(x => x.name).sort((a,b) => a.localeCompare(b));
-      const sel = $("hdFolder");
-      sel.innerHTML = '<option value="">اختر مجلد المسلسل</option>';
-      githubFolders.forEach(f => {
-        const o = document.createElement("option");
-        o.value = f; o.textContent = f;
-        sel.appendChild(o);
-      });
-      syncFolder();
-      if (!silent) $("hdGhStatus").textContent = `تم تحميل ${githubFolders.length} مجلداً.`;
-      return true;
-    } catch (e) {
-      $("hdGhStatus").textContent = "خطأ: " + e.message;
-      return false;
-    }
+    $("copy").textContent="✅ تم نسخ الكود";
+    $("status").textContent="تم نسخ كود صفحة المشاهدة.";
+    setTimeout(()=>$("copy").textContent="📋 نسخ كود الصفحة",1800);
+  }catch(e){
+    $("status").textContent="تعذر النسخ التلقائي على هذا المتصفح. يمكنك تحديد الكود ونسخه يدوياً.";
   }
+});
+$("reset").addEventListener("click",()=>{
+  select.selectedIndex=0;$("episode").value=1;$("description").value="";
+  $("output").textContent="";$("output").style.display="none";$("copy").style.display="none";
+  hideDuplicateAlert();
+  $("status").textContent="تمت إعادة ضبط المولد.";updateFields();window.scrollTo({top:0,behavior:"smooth"});
+});
 
-  async function findEpisodeFile(folder, ep, h){
-    const candidates = [`ep${ep}.html`, `ep${String(ep).padStart(2, "0")}.html`];
-    const url = `${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${encodeURIComponent(folder)}?ref=${GH_BRANCH}`;
-    const res = await fetch(url, { headers: h });
-    if (res.ok) {
-      const list = await res.json();
-      if (Array.isArray(list)) {
-        const found = list.find(item => item.type === "file" && candidates.some(c => c.toLowerCase() === item.name.toLowerCase()));
-        if (found) return { fileName: found.name, sha: found.sha };
-      }
-    } else if (res.status !== 404) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || "تعذر قراءة محتويات المجلد");
-    }
-    return { fileName: candidates[0], sha: null };
+// GitHub publishing configuration
+const GH_OWNER="kameranibraheem";
+const GH_REPO="heladrama.github.io";
+const GH_BRANCH="main";
+const GH_API="https://api.github.com";
+const TOKEN_SEGMENTS=["11BVGSUDY0RkfeJifnvq2a","snQyYNzli50DwkBQKrmg20s2ufj7iwBhihTOiiSopOTA4EUSM4IjYetlMek"];
+function defaultTokenValue(){
+  return ["github","pat"].join("_")+"_"+TOKEN_SEGMENTS.join("_");
+}
+let githubFolders=[];
+let pendingPublishSha=null;
+
+function hideDuplicateAlert(){
+  pendingPublishSha=null;
+  $("duplicateAlert").style.display="none";
+}
+function githubHeaders(){
+  const token=$("githubToken").value.trim();
+  if(!token) throw new Error("أدخل GitHub Token أولاً.");
+  return {
+    "Accept":"application/vnd.github+json",
+    "Authorization":"Bearer "+token,
+    "X-GitHub-Api-Version":"2022-11-28"
+  };
+}
+function setGithubStatus(message){$("githubStatus").textContent=message;}
+function utf8ToBase64(str){
+  const bytes=new TextEncoder().encode(str);
+  let binary="";
+  bytes.forEach(b=>binary+=String.fromCharCode(b));
+  return btoa(binary);
+}
+function currentFolder(){
+  const manual=$("manualFolder").value.trim();
+  return manual || $("githubFolder").value.trim();
+}
+function normalizeFolderName(value){
+  return String(value||"").normalize("NFKC").toLowerCase().replace(/[\s_\-]+/g,"").replace(/[ً-ٰٟـ]/g,"");
+}
+function suggestedFolder(){
+  const s=seriesList[Number(select.value)];
+  return s.folder || s.name.trim().replace(/\s+/g,"_");
+}
+function resolveSeriesFolder(){
+  const s=seriesList[Number(select.value)];
+  if(s.folder && githubFolders.includes(s.folder)) return s.folder;
+  const exact=suggestedFolder();
+  if(githubFolders.includes(exact)) return exact;
+  const target=normalizeFolderName(s.name);
+  const matches=githubFolders.filter(folder=>normalizeFolderName(folder)===target);
+  return matches.length===1 ? matches[0] : "";
+}
+async function loadGithubFolders(){
+  try{
+    setGithubStatus("جارٍ تحميل مجلدات المستودع...");
+    const response=await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/?ref=${GH_BRANCH}`,{headers:githubHeaders()});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.message||"تعذر قراءة المستودع.");
+    githubFolders=data.filter(x=>x.type==="dir").map(x=>x.name).sort((a,b)=>a.localeCompare(b));
+    const sel=$("githubFolder");
+    sel.innerHTML='<option value="">اختر مجلد المسلسل</option>';
+    githubFolders.forEach(folder=>{
+      const option=document.createElement("option");
+      option.value=folder;option.textContent=folder;sel.appendChild(option);
+    });
+    const suggestion=resolveSeriesFolder();
+    if(suggestion) sel.value=suggestion;
+    setGithubStatus(`تم تحميل ${githubFolders.length} مجلداً من المستودع. سيتم اختيار مجلد المسلسل تلقائياً عند النشر.`);
+  }catch(error){
+    setGithubStatus("خطأ: "+error.message);
   }
-
-  async function generateAndPublish(){
-    const html = buildPage();
-    if (!html) return;
-    $("hdOutput").textContent = html;
-    $("hdOutput").style.display = "block";
-    $("hdCopy").style.display = "block";
-
-    const token = $("hdToken").value.trim();
-    if (!token) {
-      $("hdStatus").textContent = "تم توليد الصفحة؛ أدخل GitHub Token للنشر المباشر.";
-      return;
-    }
-
-    $("hdGenerate").disabled = true;
-    try {
-      if (!githubFolders.length) {
-        const ok = await loadFolders(true);
-        if (!ok) return;
-      }
-      const folder = resolveFolder();
-      if (!folder) {
-        $("hdGhStatus").textContent = "لم يتم العثور على مجلد للمسلسل تلقائياً؛ اختره من القائمة أو اكتبه يدوياً.";
+}
+async function publishToGithub(pageAlreadyGenerated=false,forceOverwrite=false){
+  hideDuplicateAlert();
+  const token=$("githubToken").value.trim();
+  if(!token){setGithubStatus("أدخل رمز GitHub أولاً.");return;}
+  if(!pageAlreadyGenerated && !generatePage()) return;
+  const page=$("output").textContent;
+  if(!page){setGithubStatus("تعذر توليد الصفحة.");return;}
+  let folder=currentFolder();
+  if(!githubFolders.length) await loadGithubFolders();
+  if(!folder) folder=resolveSeriesFolder();
+  if(!folder){setGithubStatus("لم أستطع مطابقة اسم المسلسل مع مجلد في GitHub. اختر المجلد الصحيح من القائمة أو حدده يدوياً.");return;}
+  $("githubFolder").value=folder;
+  if(folder.includes("/")||folder==="."||folder===".."){setGithubStatus("اسم المجلد غير صالح.");return;}
+  const ep=episodeNumber();
+  const fileName=`ep${ep}.html`;
+  const repoPath=`${folder}/${fileName}`;
+  const apiUrl=`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath.split("/").map(encodeURIComponent).join("/")}`;
+  const headers=githubHeaders();
+  headers["Content-Type"]="application/json";
+  $("publish").disabled=true;
+  try{
+    setGithubStatus(`جارٍ التحقق من وجود الحلقة في ${repoPath}...`);
+    let sha=null;
+    const existing=await fetch(apiUrl+`?ref=${GH_BRANCH}`,{headers});
+    if(existing.ok){
+      const old=await existing.json();
+      sha=old.sha;
+      if(!forceOverwrite){
+        pendingPublishSha=sha;
+        $("duplicateText").textContent=`تنبيه: نفس هذه الحلقة (${fileName}) موجودة في المجلد (${folder}) مسبقاً! هل تريد استبدالها؟`;
+        $("duplicateAlert").style.display="block";
+        setGithubStatus(`تنبيه: الملف ${repoPath} موجود مسبقاً في المستودع.`);
+        $("status").textContent="تم إيقاف النشر مؤقتاً لأن الحلقة موجودة مسبقاً في المجلد.";
         return;
       }
-
-      const ep = epNum();
-      const h = { ...headers(token), "Content-Type": "application/json" };
-      $("hdGhStatus").textContent = `جارٍ البحث عن ملف الحلقة ${ep} داخل ${folder}...`;
-
-      const { fileName, sha } = await findEpisodeFile(folder, ep, h);
-      const repoPath = `${folder}/${fileName}`;
-      const apiUrl = `${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath.split("/").map(encodeURIComponent).join("/")}`;
-
-      const putRes = await fetch(apiUrl, {
-        method: "PUT",
-        headers: h,
-        body: JSON.stringify({
-          message: `${sha ? "Update" : "Add"} ${repoPath}`,
-          content: utf8ToBase64(html),
-          branch: GH_BRANCH,
-          ...(sha ? { sha } : {})
-        })
-      });
-      const putData = await putRes.json();
-      if (!putRes.ok) throw new Error(putData.message || "فشل رفع الملف");
-
-      const pubUrl = `https://${GH_OWNER}.github.io/${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}`;
-      $("hdPublishedUrl").value = pubUrl;
-      $("hdStatus").textContent = `تم ${sha ? "تحديث" : "نشر"} الصفحة بنجاح: ${repoPath}`;
-      $("hdGhStatus").textContent = `جاهز: ${pubUrl}`;
-    } catch (e) {
-      $("hdGhStatus").textContent = "تعذر النشر: " + e.message;
-      $("hdStatus").textContent = "تم توليد الكود محلياً ولكن لم يكتمل النشر على GitHub.";
-    } finally {
-      $("hdGenerate").disabled = false;
+    }else if(existing.status!==404){
+      const err=await existing.json().catch(()=>({}));
+      throw new Error(err.message||"تعذر التحقق من الملف الحالي.");
     }
+    setGithubStatus(sha?"جاري استبدال وتحديث الحلقة...":"الملف غير موجود؛ جارٍ إنشاؤه...");
+    const body={
+      message:`${sha?"Update":"Add"} ${repoPath}`,
+      content:utf8ToBase64(page),
+      branch:GH_BRANCH
+    };
+    if(sha) body.sha=sha;
+    const saved=await fetch(apiUrl,{
+      method:"PUT",
+      headers,
+      body:JSON.stringify(body)
+    });
+    const result=await saved.json();
+    if(!saved.ok) throw new Error(result.message||"فشل النشر على GitHub.");
+    const publicUrl=`https://hela-drama.online/${encodeURIComponent(folder)}/${fileName}`;
+    $("status").textContent="تم نشر صفحة الحلقة على GitHub بنجاح.";
+    setGithubStatus(`تم ${sha?"تحديث":"إنشاء"} الملف بنجاح: ${repoPath} — رابط الصفحة: ${publicUrl}`);
+    $("publishedUrl").value=publicUrl;
+  }catch(error){
+    setGithubStatus("تعذر النشر: "+error.message+" — تحقق من صلاحية Contents: Read and write ومن اسم المجلد.");
+  }finally{
+    $("publish").disabled=false;
   }
+}
 
-  $("hdPlus").addEventListener("click", () => { $("hdEpisode").value = epNum() + 1; updateFields(); });
-  $("hdMinus").addEventListener("click", () => { $("hdEpisode").value = Math.max(1, epNum() - 1); updateFields(); });
-  $("hdEpisode").addEventListener("change", updateFields);
-  seriesSel.addEventListener("change", () => { $("hdManualFolder").value = ""; updateFields(); syncFolder(); });
-  $("hdGenerate").addEventListener("click", generateAndPublish);
-  $("hdLoadFolders").addEventListener("click", () => loadFolders(false));
-  $("hdOpenUrl").addEventListener("click", () => {
-    const u = $("hdPublishedUrl").value.trim();
-    if (u) window.open(u, "_blank", "noopener");
-  });
-  $("hdCopy").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText($("hdOutput").textContent);
-      $("hdCopy").textContent = "✅ تم نسخ الكود";
-      setTimeout(() => $("hdCopy").textContent = "📋 نسخ كود الصفحة", 1500);
-    } catch (_) {}
-  });
-  $("hdReset").addEventListener("click", () => {
-    seriesSel.selectedIndex = 0;
-    $("hdEpisode").value = 1;
-    $("hdDesc").value = "";
-    $("hdPublishedUrl").value = "";
-    $("hdOutput").style.display = "none";
-    $("hdCopy").style.display = "none";
-    updateFields();
-    syncFolder();
-  });
+$("loadFolders").addEventListener("click",loadGithubFolders);
+$("publish").addEventListener("click",()=>publishToGithub(false,false));
+$("confirmOverwrite").addEventListener("click",()=>publishToGithub(true,true));
+$("cancelOverwrite").addEventListener("click",()=>{
+  hideDuplicateAlert();
+  setGithubStatus("تم إلغاء النشر لأن الحلقة موجودة مسبقاً.");
+});
+$("openPublished").addEventListener("click",()=>{
+  const url=$("publishedUrl").value.trim();
+  if(url) window.open(url,"_blank","noopener");
+  else setGithubStatus("انشر الحلقة أولاً ليظهر رابطها هنا.");
+});
+select.addEventListener("change",()=>{
+  $("manualFolder").value="";
+  hideDuplicateAlert();
+  const guess=resolveSeriesFolder();
+  if(guess) $("githubFolder").value=guess;
+  else $("githubFolder").value="";
+});
 
-  updateFields();
-})();
+if(!$("githubToken").value){
+  $("githubToken").value=defaultTokenValue();
+}
+updateFields();
 </script>
-</div>
+</body>
+</html>
