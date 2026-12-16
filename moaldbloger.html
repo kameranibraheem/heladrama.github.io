@@ -3,452 +3,455 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد تدوينات بلوجر - Hela Drama</title>
+  <title>مولّد ونشر حلقات بلوجر — Hela Drama</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: Tahoma, Arial, sans-serif;
-      background: #111318;
+      background: #0f1115;
       color: #f3f4f6;
       margin: 0;
-      padding: 20px;
+      padding: 18px;
       line-height: 1.6;
     }
-    .container {
-      max-width: 960px;
+    .wrap {
+      max-width: 860px;
       margin: auto;
-      background: #1b1f27;
-      border: 1px solid #2d3442;
+      background: #181c24;
+      border: 1px solid #2b3240;
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
     }
-    h1 { margin-top: 0; color: #38bdf8; font-size: 22px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+    h1 {
+      margin: 0 0 18px;
+      font-size: 20px;
+      color: #38bdf8;
     }
-    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: bold;
+    }
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 8px;
       border: 1px solid #374151;
-      background: #111318;
+      background: #0f1115;
       color: #fff;
       font-size: 14px;
     }
-    textarea { min-height: 180px; direction: ltr; text-align: left; font-family: monospace; }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-    button {
-      padding: 10px 16px;
+    textarea#descInput {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+    .btn-main {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 9px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-main:hover { background: #15803d; }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-sub {
+      padding: 9px 14px;
       border: none;
       border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 14px;
-      background: #0284c7;
+      background: #2563eb;
       color: #fff;
-    }
-    button.secondary { background: #334155; }
-    button.success { background: #16a34a; }
-    button:hover { opacity: 0.92; }
-    .preview-box {
-      background: #fff;
-      color: #111;
-      padding: 18px;
-      border-radius: 10px;
-      margin-top: 16px;
+      font-size: 13px;
+      cursor: pointer;
     }
     .status {
-      margin-top: 10px;
-      padding: 10px 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 8px;
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      font-size: 13px;
+      background: #0b1320;
+      border: 1px solid #1e3a5f;
       color: #93c5fd;
+      font-size: 13px;
+      word-break: break-word;
+    }
+    .meta-info {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 5px;
+      direction: ltr;
+      text-align: left;
+    }
+    textarea#htmlOutput {
+      min-height: 150px;
+      direction: ltr;
+      text-align: left;
+      font-family: monospace;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+    .preview {
+      background: #fff;
+      color: #000;
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>مولّد تدوينات بلوجر والنشر المباشر — Hela Drama</h1>
+  <div class="wrap">
+    <h1>مولّد ونشر حلقات بلوجر — Hela Drama</h1>
 
-    <div class="grid">
+    <!-- الخانة الأولى: اسم المسلسل | الخانة الثانية: رقم الحلقة -->
+    <div class="field row-2">
       <div>
-        <label for="clientId">Google OAuth Client ID</label>
-        <input id="clientId" type="text" placeholder="xxxxx.apps.googleusercontent.com" />
+        <label for="seriesSelect">1. اختر اسم المسلسل</label>
+        <select id="seriesSelect"></select>
       </div>
       <div>
-        <label for="blogId">Blogger Blog ID</label>
-        <input id="blogId" type="text" placeholder="أدخل رقم المدونة Blog ID" />
-      </div>
-      <div>
-        <label for="labelsInput">التصنيفات (Labels - مفصولة بفاصلة)</label>
-        <input id="labelsInput" type="text" value="مسلسلات تركية, حلقات مترجمة" />
+        <label for="epNumberInput">2. رقم الحلقة</label>
+        <input id="epNumberInput" type="number" min="1" step="1" value="4" />
       </div>
     </div>
+    <div id="linkPreviewText" class="meta-info"></div>
 
-    <hr style="border-color:#2d3442; margin:18px 0;" />
-
-    <div class="grid">
-      <div>
-        <label for="showSelect">اختر المسلسل / العنصر</label>
-        <select id="showSelect"></select>
-      </div>
-      <div>
-        <label for="episodeInput">رقم أو اسم الحلقة (مثال: 25 أو ep25)</label>
-        <input id="episodeInput" type="text" />
-      </div>
-      <div>
-        <label for="postTitle">عنوان التدوينة في بلوجر</label>
-        <input id="postTitle" type="text" />
-      </div>
+    <!-- خانة الوصف (فارغة لإدخال الوصف يدوياً) -->
+    <div class="field">
+      <label for="descInput">3. الوصف (أضفه يدوياً)</label>
+      <textarea id="descInput" placeholder="اكتب وصف الحلقة هنا..."></textarea>
     </div>
 
-    <div class="grid">
-      <div>
-        <label for="watchUrl">رابط المشاهدة</label>
-        <input id="watchUrl" type="text" dir="ltr" />
-      </div>
-      <div>
-        <label for="imgSrc">رابط الصورة المصغرة (src)</label>
-        <input id="imgSrc" type="text" dir="ltr" />
-      </div>
-      <div>
-        <label for="imgHref">رابط الصورة الكبير (href)</label>
-        <input id="imgHref" type="text" dir="ltr" />
-      </div>
+    <!-- زر التوليد والنشر المباشر -->
+    <button type="button" class="btn-main" onclick="generateAndPublish()">
+      توليد ونشر على بلوجر
+    </button>
+
+    <div class="btn-row">
+      <button type="button" class="btn-sub" onclick="refreshBuilder()">تحديث الكود والمعاينة</button>
+      <button type="button" class="btn-sub" onclick="copyOutput()">نسخ كود HTML</button>
     </div>
 
-    <div class="btns">
-      <button type="button" onclick="generatePostHtml()">توليد كود التدوينة</button>
-      <button type="button" class="secondary" onclick="copyCode()">نسخ كود HTML</button>
-      <button type="button" class="success" onclick="publishToBlogger()">نشر مباشر إلى بلوجر</button>
-    </div>
+    <div id="statusBox" class="status">جاهز — متصل بإعدادات المدونة (Blog ID: 6467601919660777265).</div>
 
-    <div id="statusMsg" class="status">جاهز لتوليد الأكواد.</div>
+    <label for="htmlOutput" style="margin-top:14px;">كود المقال الناتج (HTML):</label>
+    <textarea id="htmlOutput" readonly></textarea>
 
-    <label for="outputHtml" style="margin-top:14px;">كود التدوينة الجاهز (HTML):</label>
-    <textarea id="outputHtml"></textarea>
-
-    <div class="preview-box">
-      <div style="font-size:12px; color:#64748b; margin-bottom:8px;">معاينة شكل التدوينة:</div>
-      <div id="livePreview"></div>
+    <div class="preview">
+      <div style="font-size:12px; color:#666; margin-bottom:8px;">معاينة المقال:</div>
+      <div id="previewArea"></div>
     </div>
   </div>
 
   <script>
-    const DRAMA_ITEMS = [
+    const BLOGGER_CONFIG = {
+      clientId: "1048145983039-a7kii62jm7mhfju0s3rojhvbegj0i13l.apps.googleusercontent.com",
+      blogId: "6467601919660777265"
+    };
+
+    const SERIES_LIST = [
       {
-        slug: "اسطنبول_على_عقب",
-        name: "اسطنبول على عقب",
-        ep: "25",
-        url: "https://hela-drama.online/اسطنبول_على_عقب/ep25.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxQu7Xx3nim-UzR10mpMjQy_V-morpozvFg5gU2y8vJESs_z3gcS87sIaE870vmW_9mXgnVZu_Z84ZVb91AGNh2ivFmFaK-tQvHmjsKdeSG4Ae2hgAlxAbfhU7cRxHk9Pm75Sbki-64ePc7Or2fyFbl-bGVWnzDgMmajRB1oLpUrMMVb9KotU830PqAQZC/s320/209A396D-715E-4FE0-9F97-44B8BA1A3764.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxQu7Xx3nim-UzR10mpMjQy_V-morpozvFg5gU2y8vJESs_z3gcS87sIaE870vmW_9mXgnVZu_Z84ZVb91AGNh2ivFmFaK-tQvHmjsKdeSG4Ae2hgAlxAbfhU7cRxHk9Pm75Sbki-64ePc7Or2fyFbl-bGVWnzDgMmajRB1oLpUrMMVb9KotU830PqAQZC/s1672/209A396D-715E-4FE0-9F97-44B8BA1A3764.png",
-        w: 320, h: 180, origW: 1672, origH: 941
-      },
-      {
-        slug: "اشرف_تيك",
-        name: "اشرف تيك",
-        ep: "1",
-        url: "https://hela-drama.online/اشرف_تيك/ep1.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNPPcJ8MozuyYWibMD02xydrriEhXEMRD37CmovlPjeMPVtCswgDxhyphenhyphenXoeLVcMVW91ozXwMe3BjK_kMuRnq435Q4u4Y09Kd7sQRSscwqQpBmLtpcKjBfvLyy9-WpuNcX8w-T8KYeTrSVL2aZYmQgpXlDqo7hXD3fDLrmM1F0TrU5Xshlb8Hb_LZ7kdfDg/s320/8290F423-51FC-4EA3-96D2-468BB2ABCAF9.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNPPcJ8MozuyYWibMD02xydrriEhXEMRD37CmovlPjeMPVtCswgDxhyphenhyphenXoeLVcMVW91ozXwMe3BjK_kMuRnq435Q4u4Y09Kd7sQRSscwqQpBmLtpcKjBfvLyy9-WpuNcX8w-T8KYeTrSVL2aZYmQgpXlDqo7hXD3fDLrmM1F0TrU5Xshlb8Hb_LZ7kdfDg/s1443/8290F423-51FC-4EA3-96D2-468BB2ABCAF9.png",
-        w: 242, h: 320, origW: 1090, origH: 1443
-      },
-      {
-        slug: "المدينة_البعيدة",
-        name: "المدينة البعيدة",
-        ep: "77",
-        url: "https://hela-drama.online/المدينة_البعيدة/ep77.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSpBmGUM7r02aKDrUHapp2D35OJGqs20v2eX48oHUvn2IKR_kOqQvegR4Rmk0FVP07Db1v7m-Q1MrV-C7HlBcJ0C9-iFE-17oSDEOGkYsbL2JLKOOrKcesJMcdnZRI8vsgx0joNTp8q0XsJ4OJxrimrRXaHqKKVJxbZe4DV1tgaJuGG08RqSr-nmd-JKk/s320/IMG_4381.jpeg",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSpBmGUM7r02aKDrUHapp2D35OJGqs20v2eX48oHUvn2IKR_kOqQvegR4Rmk0FVP07Db1v7m-Q1MrV-C7HlBcJ0C9-iFE-17oSDEOGkYsbL2JLKOOrKcesJMcdnZRI8vsgx0joNTp8q0XsJ4OJxrimrRXaHqKKVJxbZe4DV1tgaJuGG08RqSr-nmd-JKk/s1256/IMG_4381.jpeg",
-        w: 216, h: 320, origW: 848, origH: 1256
-      },
-      {
-        slug: "قهوة_مالحة",
-        name: "قهوة مالحة",
-        ep: "15",
-        url: "https://hela-drama.online/قهوة_مالحة/ep15.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizZC6RJ1XrFaDG40gyx9tzeAYf_qLT8jxzBHsBS9Nv_VcBSztH7UiDXbjj6_JnmUjG0hMwty-6l0iFY18ApXiDwNRZA_nRpLPLdG6l0bJxHFmsS8Bl-IBR7ok4VHmJ5v9wNmVREgn9EHkBJbSakLF1TYQhO_7Qi0pxbronMR1SCKJVMeKlKtSOIpD1HUI/s320/BD525D2F-3B48-4A1E-A4B9-B63F276AB1EC.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizZC6RJ1XrFaDG40gyx9tzeAYf_qLT8jxzBHsBS9Nv_VcBSztH7UiDXbjj6_JnmUjG0hMwty-6l0iFY18ApXiDwNRZA_nRpLPLdG6l0bJxHFmsS8Bl-IBR7ok4VHmJ5v9wNmVREgn9EHkBJbSakLF1TYQhO_7Qi0pxbronMR1SCKJVMeKlKtSOIpD1HUI/s1364/BD525D2F-3B48-4A1E-A4B9-B63F276AB1EC.png",
-        w: 270, h: 320, origW: 1153, origH: 1364
-      },
-      {
-        slug: "المعلمة_اومور",
-        name: "المعلمة اومور",
-        ep: "12",
-        url: "https://hela-drama.online/المعلمة_اومور/ep12.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLaR3npkkSFwN31qRYuZ9BZSoqCNK8cMBIrDoJJVCpe67AMZUhxNYpL4lH6arv4wIo70_X8aD1RmqeILKO8tGSyuzd55VWKW30FCFqSqXHGw6wEQjo__F36megB_sbbZ6xhapxjORWsWxGVT0IDa10Bfes_yBxhcUDltXnqbIDSAfD7nEcupZCO-1qMSU/s320/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9%20%D8%A7%D9%88%D9%85%D9%88%D8%B1.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLaR3npkkSFwN31qRYuZ9BZSoqCNK8cMBIrDoJJVCpe67AMZUhxNYpL4lH6arv4wIo70_X8aD1RmqeILKO8tGSyuzd55VWKW30FCFqSqXHGw6wEQjo__F36megB_sbbZ6xhapxjORWsWxGVT0IDa10Bfes_yBxhcUDltXnqbIDSAfD7nEcupZCO-1qMSU/s1412/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9%20%D8%A7%D9%88%D9%85%D9%88%D8%B1.png",
-        w: 252, h: 320, origW: 1114, origH: 1412
-      },
-      {
-        slug: "المنظمة",
-        name: "المنظمة",
-        ep: "197",
-        url: "https://hela-drama.online/المنظمة/ep197.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDUlFOjH02eOTHzd-fnfXZbqzrme3vfBn5hhtVlXxSEGEnOFh5N656FkwKZdzD-8fPnLqOY_QLvJISyxomOj7id4wItNjwz8HM4AY8yShJlW5_MSwU-zBpTAZfOSNoREJtMAJ9hcK7251ia0XvF9FcRFB6OUIkcbxqYpVBPongNzDsQL6UmcnEVWr2J78/s320/IMG_4521.jpeg",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDUlFOjH02eOTHzd-fnfXZbqzrme3vfBn5hhtVlXxSEGEnOFh5N656FkwKZdzD-8fPnLqOY_QLvJISyxomOj7id4wItNjwz8HM4AY8yShJlW5_MSwU-zBpTAZfOSNoREJtMAJ9hcK7251ia0XvF9FcRFB6OUIkcbxqYpVBPongNzDsQL6UmcnEVWr2J78/s1232/IMG_4521.jpeg",
-        w: 220, h: 320, origW: 848, origH: 1232
-      },
-      {
-        slug: "في_السابعة_عشر",
-        name: "في السابعة عشر",
-        ep: "29",
-        url: "https://hela-drama.online/في_السابعة_عشر/ep29.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5idmEZYBBZL6rzPxPnmHB_MtKoTkA7-KwdEZ2Bmzkn4hOEGuZt5IyC7q7Lh47YjFk6b9QJsM0hPTE-u8z89NJXPcO6o_Xu5t91xGliFyhZh8IUuI1J8Qxh6G3uwzbEgh7sb7sb2c3mP0AULZXr27jAwp9pEaeN7A1h7ulAkLHYYkQ2vz4iJrxyCJ3EOj1/s320/792DF660-D12F-406F-98A5-A3D596FE0A38.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5idmEZYBBZL6rzPxPnmHB_MtKoTkA7-KwdEZ2Bmzkn4hOEGuZt5IyC7q7Lh47YjFk6b9QJsM0hPTE-u8z89NJXPcO6o_Xu5t91xGliFyhZh8IUuI1J8Qxh6G3uwzbEgh7sb7sb2c3mP0AULZXr27jAwp9pEaeN7A1h7ulAkLHYYkQ2vz4iJrxyCJ3EOj1/s1477/792DF660-D12F-406F-98A5-A3D596FE0A38.png",
-        w: 320, h: 231, origW: 1477, origH: 1065
-      },
-      {
-        slug: "ورود_وذنوب",
-        name: "ورود وذنوب",
-        ep: "45",
-        url: "https://hela-drama.online/ورود_وذنوب/ep45.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_404f4nybBsw4OHtIgnUXx0_3NiHpRJCm4wOdW4pECMFklctVVnANYmAbXJZ0eBtSEuC01QU1jXqPXWyA6ieK0xqStGvEMtWfA9nG_4MSFlkvM3kT_ZBbw_iWN5e44nfUzGW26U4MXrpwjqK91hF4sDHlR-eQ0fwoxSdCFIpJahPyjBNaWxAEdNjDj3g/s320/118C3DB1-1983-443E-A233-B280E7DB786E.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_404f4nybBsw4OHtIgnUXx0_3NiHpRJCm4wOdW4pECMFklctVVnANYmAbXJZ0eBtSEuC01QU1jXqPXWyA6ieK0xqStGvEMtWfA9nG_4MSFlkvM3kT_ZBbw_iWN5e44nfUzGW26U4MXrpwjqK91hF4sDHlR-eQ0fwoxSdCFIpJahPyjBNaWxAEdNjDj3g/s1536/118C3DB1-1983-443E-A233-B280E7DB786E.png",
-        w: 213, h: 320, origW: 1024, origH: 1536
-      },
-      {
-        slug: "هذا_البحر_سوف_يفيض",
-        name: "هذا البحر سوف يفيض",
-        ep: "42",
-        url: "https://hela-drama.online/هذا_البحر_سوف_يفيض/ep42.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOUSxMhTGoDz1lJCVamtcbekB0PyAmf8fq1jpbvrnvgNhp9-7QM5TXv-1myE9FkNfWyvs7wULv9HbbXr-XQxRiEn_mxKjBcFcSXA56lWPzfQTA0kxYN3dWhUFwrNDvKUyPdqtEw5maJJBS_BNH9ia5sqU3YoSIUDG24MlgyrdDGDnxHBPUDeoQLcF1apk/s320/7B061A56-5D45-40C1-A7F5-7293101BE50F.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOUSxMhTGoDz1lJCVamtcbekB0PyAmf8fq1jpbvrnvgNhp9-7QM5TXv-1myE9FkNfWyvs7wULv9HbbXr-XQxRiEn_mxKjBcFcSXA56lWPzfQTA0kxYN3dWhUFwrNDvKUyPdqtEw5maJJBS_BNH9ia5sqU3YoSIUDG24MlgyrdDGDnxHBPUDeoQLcF1apk/s1395/7B061A56-5D45-40C1-A7F5-7293101BE50F.png",
-        w: 259, h: 320, origW: 1127, origH: 1395
-      },
-      {
-        slug: "شراب_التوت",
-        name: "شراب التوت",
-        ep: "150",
-        url: "https://hela-drama.online/شراب_التوت/ep150.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxE5pIG3TTXZVX3_jbTvJLNQEkWt9nIvfDthSQ7ndsHsX1ttv6Aj9wxepiS5SCRpsKru-BijuZy1OI2h7DUPL14roB4GWyeVWG9hYZy_yP7RbVHDsH4RAAyiyu_XPI1ayp1XhbXIkFyLpKR-oa14U8S4EQNrJU4w2e3eM-2BcN5dAfxxe7vl3U6eiw48E/s320/%D8%B4%D8%B1%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AA%D9%88%D8%AA%20HD.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxE5pIG3TTXZVX3_jbTvJLNQEkWt9nIvfDthSQ7ndsHsX1ttv6Aj9wxepiS5SCRpsKru-BijuZy1OI2h7DUPL14roB4GWyeVWG9hYZy_yP7RbVHDsH4RAAyiyu_XPI1ayp1XhbXIkFyLpKR-oa14U8S4EQNrJU4w2e3eM-2BcN5dAfxxe7vl3U6eiw48E/s1448/%D8%B4%D8%B1%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AA%D9%88%D8%AA%20HD.png",
-        w: 240, h: 320, origW: 1086, origH: 1448
-      },
-      {
-        slug: "حيث_تشرق_الشمس",
-        name: "حيث تشرق الشمس",
-        ep: "12",
-        url: "https://hela-drama.online/حيث_تشرق_الشمس/ep12.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYcqWPRW5QuyVJ-uCrMm4SEQ3sCef8NiyocsMYdZSSfFGKI-UnawweNqVSXGfsNs2AkdFw1ioLl3YjD02c200O4-m5wV8l-2VohGrkT8BLuYBu771ikWWOs10vyexYwgzKNW1zvUJqvfznkNqqbveD5ZuaXhT_xP0E-vZaMPSNl8xJfXdtpZUK81EmCqk/s320/4B0E2852-BDE0-4676-86FE-1684F42424EE.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYcqWPRW5QuyVJ-uCrMm4SEQ3sCef8NiyocsMYdZSSfFGKI-UnawweNqVSXGfsNs2AkdFw1ioLl3YjD02c200O4-m5wV8l-2VohGrkT8BLuYBu771ikWWOs10vyexYwgzKNW1zvUJqvfznkNqqbveD5ZuaXhT_xP0E-vZaMPSNl8xJfXdtpZUK81EmCqk/s1434/4B0E2852-BDE0-4676-86FE-1684F42424EE.png",
-        w: 245, h: 320, origW: 1097, origH: 1434
-      },
-      {
-        slug: "انت_من_احببت",
-        name: "انت من احببت",
-        ep: "28",
-        url: "https://hela-drama.online/انت_من_احببت/ep28.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1hxTQ-VWH16lzZubSaaAiWdGgZvRUwSzof2w0FHr8xLn2vzHJflJ4nOoFknVE8BSYMehfzXzTeUNLjCHf9v7q3_-xokJIc0W6s7a45lAFPx4Ktisa-8ACRIGKskUZ2XShnSYR2MqJTAkNlhXZDgVQGhexFOh_3dT5WSTZR4ftdZKHuXgHk1CDjsNIGBc/s320/3945EB2C-1544-42E2-B9F3-0B0418B07923.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1hxTQ-VWH16lzZubSaaAiWdGgZvRUwSzof2w0FHr8xLn2vzHJflJ4nOoFknVE8BSYMehfzXzTeUNLjCHf9v7q3_-xokJIc0W6s7a45lAFPx4Ktisa-8ACRIGKskUZ2XShnSYR2MqJTAkNlhXZDgVQGhexFOh_3dT5WSTZR4ftdZKHuXgHk1CDjsNIGBc/s1402/3945EB2C-1544-42E2-B9F3-0B0418B07923.png",
-        w: 256, h: 320, origW: 1122, origH: 1402
-      },
-      {
-        slug: "حب_محتمل",
         name: "حب محتمل",
-        ep: "25",
-        url: "https://hela-drama.online/حب_محتمل/ep25.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMVZ3gf45suq5M6EyYHG1PjRc6TP_dgNtp8KDxP8zGrRfX1uvhxVoufNdQucwmsnHg01rxMVCRuUu1l8Zsbk8ELHA2hcMhtIRitwrXT2Aw-dsflWNbNjO07HadH8I2qLB9IfJsgasW-RTKjmQ1KtCyGo8eL7ql0NP6LuOe5MQsOGZpBSH2_ij3s-50czId/s320/ED361980-C634-4233-A45D-2C5223E49481.png",
+        folder: "حب_محتمل",
+        labels: ["حب محتمل", "مسلسلات"],
         href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMVZ3gf45suq5M6EyYHG1PjRc6TP_dgNtp8KDxP8zGrRfX1uvhxVoufNdQucwmsnHg01rxMVCRuUu1l8Zsbk8ELHA2hcMhtIRitwrXT2Aw-dsflWNbNjO07HadH8I2qLB9IfJsgasW-RTKjmQ1KtCyGo8eL7ql0NP6LuOe5MQsOGZpBSH2_ij3s-50czId/s1532/ED361980-C634-4233-A45D-2C5223E49481.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMVZ3gf45suq5M6EyYHG1PjRc6TP_dgNtp8KDxP8zGrRfX1uvhxVoufNdQucwmsnHg01rxMVCRuUu1l8Zsbk8ELHA2hcMhtIRitwrXT2Aw-dsflWNbNjO07HadH8I2qLB9IfJsgasW-RTKjmQ1KtCyGo8eL7ql0NP6LuOe5MQsOGZpBSH2_ij3s-50czId/s320/ED361980-C634-4233-A45D-2C5223E49481.png",
         w: 214, h: 320, origW: 1026, origH: 1532
       },
       {
-        slug: "صيف_جاف",
-        name: "صيف جاف",
-        ep: "1",
-        url: "https://hela-drama.online/صيف_جاف/ep1.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuJ-8ebtd-_brX9rB6VCDVY6-sQV01a7pDlfhHzyUSjwOwPwVn9x5Oi_0gvF2aUT43D4ZtmYMonW85255z12RAjAbODSNvUN3PSYa73hgUqj74tHHXieyS9uWdwYA4ZpWJhhHyJ0-RTieg2F9S2hugayCcEkveZ2IeZWnjEs7kJbz9di_c0QJLFId3lQk/s320/IMG_5064.jpeg",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuJ-8ebtd-_brX9rB6VCDVY6-sQV01a7pDlfhHzyUSjwOwPwVn9x5Oi_0gvF2aUT43D4ZtmYMonW85255z12RAjAbODSNvUN3PSYa73hgUqj74tHHXieyS9uWdwYA4ZpWJhhHyJ0-RTieg2F9S2hugayCcEkveZ2IeZWnjEs7kJbz9di_c0QJLFId3lQk/s1696/IMG_5064.jpeg",
-        w: 242, h: 320, origW: 1284, origH: 1696
-      },
-      {
-        slug: "تحت_الارض",
-        name: "تحت الارض",
-        ep: "26",
-        url: "https://hela-drama.online/تحت_الارض/ep26.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4anRqW35__CjDqg6xOsIGMG_JDVJoRVcye13nuKV9v14svW-pXwG11utfj0TP9oNfyoDHP4EJEgrD1DFc6nMxOh0H_qXOobACIcCZ4tlFZVCybpc7-CMUXvqo5idGgxVC15hjJoZaPvBUEBv-80ABnHyIXTnfN9K-iLitgAtx_sSZATidC7ee2oZHySE/s320/59C1C50B-850D-4FE6-9315-80908076A1F5.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4anRqW35__CjDqg6xOsIGMG_JDVJoRVcye13nuKV9v14svW-pXwG11utfj0TP9oNfyoDHP4EJEgrD1DFc6nMxOh0H_qXOobACIcCZ4tlFZVCybpc7-CMUXvqo5idGgxVC15hjJoZaPvBUEBv-80ABnHyIXTnfN9K-iLitgAtx_sSZATidC7ee2oZHySE/s1400/59C1C50B-850D-4FE6-9315-80908076A1F5.png",
-        w: 257, h: 320, origW: 1123, origH: 1400
-      },
-      {
-        slug: "حبك_نار",
-        name: "حبك نار",
-        ep: "14",
-        url: "https://hela-drama.online/حبك_نار/ep14.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzlf8e10L7Bewj6MvwQtuhCfgG7fgBmeRqTL6oDOBW_jC3jI9h3cktniKYx3HZXWp1CGy_f54YxK7-MHE5YzUiiz5Ye7pNWzNqgUWya_qo24i_wgGx9hnEh29OGmG4dOnbwEMT_UdJZM8YhwnjDh3O1acLK4gh66xNCIRs8SDTS0-YAGTCeGSXRfPjhl8/s320/067CC910-C9D9-4667-BAEA-9963D20E9F85.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzlf8e10L7Bewj6MvwQtuhCfgG7fgBmeRqTL6oDOBW_jC3jI9h3cktniKYx3HZXWp1CGy_f54YxK7-MHE5YzUiiz5Ye7pNWzNqgUWya_qo24i_wgGx9hnEh29OGmG4dOnbwEMT_UdJZM8YhwnjDh3O1acLK4gh66xNCIRs8SDTS0-YAGTCeGSXRfPjhl8/s1394/067CC910-C9D9-4667-BAEA-9963D20E9F85.png",
-        w: 259, h: 320, origW: 1128, origH: 1394
-      },
-      {
-        slug: "حياة_الاخرين",
-        name: "حياة الاخرين",
-        ep: "5",
-        url: "https://hela-drama.online/حياة_الاخرين/ep5.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbxNs-fH6wFK-fXRFoLxn0HrfZB1S-EuI7jM-Wm68BejrManpUBJ6xuVjyQZpqHtkd0BNk_FWFJwqylIAUoO_dyfN1acS8wgjpRvoblzTZg-lXdmgULqF9rboDsTiZqVRBwMTMzxauo67vYw7S1pOnbcZ803Md7Y88gLvpcIvBCAQPStp8CbHkzYX1CBw/s320/DF024F11-A225-4971-BFAC-329AEFB41F68.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbxNs-fH6wFK-fXRFoLxn0HrfZB1S-EuI7jM-Wm68BejrManpUBJ6xuVjyQZpqHtkd0BNk_FWFJwqylIAUoO_dyfN1acS8wgjpRvoblzTZg-lXdmgULqF9rboDsTiZqVRBwMTMzxauo67vYw7S1pOnbcZ803Md7Y88gLvpcIvBCAQPStp8CbHkzYX1CBw/s1400/DF024F11-A225-4971-BFAC-329AEFB41F68.png",
-        w: 257, h: 320, origW: 1123, origH: 1400
-      },
-      {
-        slug: "خليفة",
-        name: "خليفة",
-        ep: "40",
-        url: "https://hela-drama.online/خليفة/ep40.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKwon-gQmyN2cR9gn7-cl-bWUh_6P7pGXhI0SmaEmiFijSv93CfsO0kQLkCclOCTG6MKdl05qdtSGZgPYF4iSfQoQWEuo5GRqAfecc-k_ClEi-uI10J2LePU7dMp_uxdYoHunH_3jB9hPks0tH826p0drao9ENgzrpaRDKa8s96DckOXR8n4F9ciHu9rM/s320/IMG_4466.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKwon-gQmyN2cR9gn7-cl-bWUh_6P7pGXhI0SmaEmiFijSv93CfsO0kQLkCclOCTG6MKdl05qdtSGZgPYF4iSfQoQWEuo5GRqAfecc-k_ClEi-uI10J2LePU7dMp_uxdYoHunH_3jB9hPks0tH826p0drao9ENgzrpaRDKa8s96DckOXR8n4F9ciHu9rM/s1672/IMG_4466.png",
+        name: "اسطنبول على عقب",
+        folder: "اسطنبول_على_عقب",
+        labels: ["اسطنبول على عقب", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxQu7Xx3nim-UzR10mpMjQy_V-morpozvFg5gU2y8vJESs_z3gcS87sIaE870vmW_9mXgnVZu_Z84ZVb91AGNh2ivFmFaK-tQvHmjsKdeSG4Ae2hgAlxAbfhU7cRxHk9Pm75Sbki-64ePc7Or2fyFbl-bGVWnzDgMmajRB1oLpUrMMVb9KotU830PqAQZC/s1672/209A396D-715E-4FE0-9F97-44B8BA1A3764.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxQu7Xx3nim-UzR10mpMjQy_V-morpozvFg5gU2y8vJESs_z3gcS87sIaE870vmW_9mXgnVZu_Z84ZVb91AGNh2ivFmFaK-tQvHmjsKdeSG4Ae2hgAlxAbfhU7cRxHk9Pm75Sbki-64ePc7Or2fyFbl-bGVWnzDgMmajRB1oLpUrMMVb9KotU830PqAQZC/s320/209A396D-715E-4FE0-9F97-44B8BA1A3764.png",
         w: 320, h: 180, origW: 1672, origH: 941
       },
       {
-        slug: "نصف_الام",
-        name: "نصف الام",
-        ep: "4",
-        url: "https://hela-drama.online/نصف_الام/ep4.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgntFnjNSds3pH1AJHYY7uLzcKw3R_S594GMkkszp83ZdPN-MRE57WRe_7ZEOPCiJUyQ8ouVUvV6u1nnCQdXrQGEk-i69Qk-XBG22TiWAGxcNHcSfTe7XxBhyphenhyphenkACWNpgwPLSVdkDrOMzSb-2weA-Hhg-Ju8BNo9KxbgHRYgoaMN-mUczVcnWv9hbuhx19o/s320/%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%A7%D9%85%20%D9%85%D8%B9%D8%AF%D9%84.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgntFnjNSds3pH1AJHYY7uLzcKw3R_S594GMkkszp83ZdPN-MRE57WRe_7ZEOPCiJUyQ8ouVUvV6u1nnCQdXrQGEk-i69Qk-XBG22TiWAGxcNHcSfTe7XxBhyphenhyphenkACWNpgwPLSVdkDrOMzSb-2weA-Hhg-Ju8BNo9KxbgHRYgoaMN-mUczVcnWv9hbuhx19o/s1536/%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%A7%D9%85%20%D9%85%D8%B9%D8%AF%D9%84.png",
+        name: "اشرف تيك",
+        folder: "اشرف_تيك",
+        labels: ["اشرف تيك", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNPPcJ8MozuyYWibMD02xydrriEhXEMRD37CmovlPjeMPVtCswgDxhyphenhyphenXoeLVcMVW91ozXwMe3BjK_kMuRnq435Q4u4Y09Kd7sQRSscwqQpBmLtpcKjBfvLyy9-WpuNcX8w-T8KYeTrSVL2aZYmQgpXlDqo7hXD3fDLrmM1F0TrU5Xshlb8Hb_LZ7kdfDg/s1443/8290F423-51FC-4EA3-96D2-468BB2ABCAF9.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNPPcJ8MozuyYWibMD02xydrriEhXEMRD37CmovlPjeMPVtCswgDxhyphenhyphenXoeLVcMVW91ozXwMe3BjK_kMuRnq435Q4u4Y09Kd7sQRSscwqQpBmLtpcKjBfvLyy9-WpuNcX8w-T8KYeTrSVL2aZYmQgpXlDqo7hXD3fDLrmM1F0TrU5Xshlb8Hb_LZ7kdfDg/s320/8290F423-51FC-4EA3-96D2-468BB2ABCAF9.png",
+        w: 242, h: 320, origW: 1090, origH: 1443
+      },
+      {
+        name: "المدينة البعيدة",
+        folder: "المدينة_البعيدة",
+        labels: ["المدينة البعيدة", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSpBmGUM7r02aKDrUHapp2D35OJGqs20v2eX48oHUvn2IKR_kOqQvegR4Rmk0FVP07Db1v7m-Q1MrV-C7HlBcJ0C9-iFE-17oSDEOGkYsbL2JLKOOrKcesJMcdnZRI8vsgx0joNTp8q0XsJ4OJxrimrRXaHqKKVJxbZe4DV1tgaJuGG08RqSr-nmd-JKk/s1256/IMG_4381.jpeg",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSpBmGUM7r02aKDrUHapp2D35OJGqs20v2eX48oHUvn2IKR_kOqQvegR4Rmk0FVP07Db1v7m-Q1MrV-C7HlBcJ0C9-iFE-17oSDEOGkYsbL2JLKOOrKcesJMcdnZRI8vsgx0joNTp8q0XsJ4OJxrimrRXaHqKKVJxbZe4DV1tgaJuGG08RqSr-nmd-JKk/s320/IMG_4381.jpeg",
+        w: 216, h: 320, origW: 848, origH: 1256
+      },
+      {
+        name: "قهوة مالحة",
+        folder: "قهوة_مالحة",
+        labels: ["قهوة مالحة", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizZC6RJ1XrFaDG40gyx9tzeAYf_qLT8jxzBHsBS9Nv_VcBSztH7UiDXbjj6_JnmUjG0hMwty-6l0iFY18ApXiDwNRZA_nRpLPLdG6l0bJxHFmsS8Bl-IBR7ok4VHmJ5v9wNmVREgn9EHkBJbSakLF1TYQhO_7Qi0pxbronMR1SCKJVMeKlKtSOIpD1HUI/s1364/BD525D2F-3B48-4A1E-A4B9-B63F276AB1EC.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizZC6RJ1XrFaDG40gyx9tzeAYf_qLT8jxzBHsBS9Nv_VcBSztH7UiDXbjj6_JnmUjG0hMwty-6l0iFY18ApXiDwNRZA_nRpLPLdG6l0bJxHFmsS8Bl-IBR7ok4VHmJ5v9wNmVREgn9EHkBJbSakLF1TYQhO_7Qi0pxbronMR1SCKJVMeKlKtSOIpD1HUI/s320/BD525D2F-3B48-4A1E-A4B9-B63F276AB1EC.png",
+        w: 270, h: 320, origW: 1153, origH: 1364
+      },
+      {
+        name: "المعلمة اومور",
+        folder: "المعلمة_اومور",
+        labels: ["المعلمة اومور", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLaR3npkkSFwN31qRYuZ9BZSoqCNK8cMBIrDoJJVCpe67AMZUhxNYpL4lH6arv4wIo70_X8aD1RmqeILKO8tGSyuzd55VWKW30FCFqSqXHGw6wEQjo__F36megB_sbbZ6xhapxjORWsWxGVT0IDa10Bfes_yBxhcUDltXnqbIDSAfD7nEcupZCO-1qMSU/s1412/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9%20%D8%A7%D9%88%D9%85%D9%88%D8%B1.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLaR3npkkSFwN31qRYuZ9BZSoqCNK8cMBIrDoJJVCpe67AMZUhxNYpL4lH6arv4wIo70_X8aD1RmqeILKO8tGSyuzd55VWKW30FCFqSqXHGw6wEQjo__F36megB_sbbZ6xhapxjORWsWxGVT0IDa10Bfes_yBxhcUDltXnqbIDSAfD7nEcupZCO-1qMSU/s320/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9%20%D8%A7%D9%88%D9%85%D9%88%D8%B1.png",
+        w: 252, h: 320, origW: 1114, origH: 1412
+      },
+      {
+        name: "المنظمة",
+        folder: "المنظمة",
+        labels: ["المنظمة", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDUlFOjH02eOTHzd-fnfXZbqzrme3vfBn5hhtVlXxSEGEnOFh5N656FkwKZdzD-8fPnLqOY_QLvJISyxomOj7id4wItNjwz8HM4AY8yShJlW5_MSwU-zBpTAZfOSNoREJtMAJ9hcK7251ia0XvF9FcRFB6OUIkcbxqYpVBPongNzDsQL6UmcnEVWr2J78/s1232/IMG_4521.jpeg",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDUlFOjH02eOTHzd-fnfXZbqzrme3vfBn5hhtVlXxSEGEnOFh5N656FkwKZdzD-8fPnLqOY_QLvJISyxomOj7id4wItNjwz8HM4AY8yShJlW5_MSwU-zBpTAZfOSNoREJtMAJ9hcK7251ia0XvF9FcRFB6OUIkcbxqYpVBPongNzDsQL6UmcnEVWr2J78/s320/IMG_4521.jpeg",
+        w: 220, h: 320, origW: 848, origH: 1232
+      },
+      {
+        name: "في السابعة عشر",
+        folder: "في_السابعة_عشر",
+        labels: ["في السابعة عشر", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5idmEZYBBZL6rzPxPnmHB_MtKoTkA7-KwdEZ2Bmzkn4hOEGuZt5IyC7q7Lh47YjFk6b9QJsM0hPTE-u8z89NJXPcO6o_Xu5t91xGliFyhZh8IUuI1J8Qxh6G3uwzbEgh7sb7sb2c3mP0AULZXr27jAwp9pEaeN7A1h7ulAkLHYYkQ2vz4iJrxyCJ3EOj1/s1477/792DF660-D12F-406F-98A5-A3D596FE0A38.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5idmEZYBBZL6rzPxPnmHB_MtKoTkA7-KwdEZ2Bmzkn4hOEGuZt5IyC7q7Lh47YjFk6b9QJsM0hPTE-u8z89NJXPcO6o_Xu5t91xGliFyhZh8IUuI1J8Qxh6G3uwzbEgh7sb7sb2c3mP0AULZXr27jAwp9pEaeN7A1h7ulAkLHYYkQ2vz4iJrxyCJ3EOj1/s320/792DF660-D12F-406F-98A5-A3D596FE0A38.png",
+        w: 320, h: 231, origW: 1477, origH: 1065
+      },
+      {
+        name: "ورود وذنوب",
+        folder: "ورود_وذنوب",
+        labels: ["ورود وذنوب", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_404f4nybBsw4OHtIgnUXx0_3NiHpRJCm4wOdW4pECMFklctVVnANYmAbXJZ0eBtSEuC01QU1jXqPXWyA6ieK0xqStGvEMtWfA9nG_4MSFlkvM3kT_ZBbw_iWN5e44nfUzGW26U4MXrpwjqK91hF4sDHlR-eQ0fwoxSdCFIpJahPyjBNaWxAEdNjDj3g/s1536/118C3DB1-1983-443E-A233-B280E7DB786E.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_404f4nybBsw4OHtIgnUXx0_3NiHpRJCm4wOdW4pECMFklctVVnANYmAbXJZ0eBtSEuC01QU1jXqPXWyA6ieK0xqStGvEMtWfA9nG_4MSFlkvM3kT_ZBbw_iWN5e44nfUzGW26U4MXrpwjqK91hF4sDHlR-eQ0fwoxSdCFIpJahPyjBNaWxAEdNjDj3g/s320/118C3DB1-1983-443E-A233-B280E7DB786E.png",
         w: 213, h: 320, origW: 1024, origH: 1536
       },
       {
-        slug: "الكرامة",
-        name: "الكرامة",
-        ep: "7",
-        url: "https://hela-drama.online/الكرامة/ep7.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZj8qQaYyZkH7_STjgc5N6vaoRrUJ41sI2e_Ku4vmNo36ythyphenhyphenNFmjrhyphenhyphen5ByVvYKOQjtOGfdu7TrExe0FwzquXOxwR7T0FaovO-RLWMxEixgb-DBXoRy5mhCtL-i2Cb6h6aCMV_WtgveERTaK_0TuNQQfNyWPMlOtOb9zalsauKrGb7Juwk67FebAy8Atk/s320/65B55747-AF47-4810-A381-7B3F61085AD3.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZj8qQaYyZkH7_STjgc5N6vaoRrUJ41sI2e_Ku4vmNo36ythyphenhyphenNFmjrhyphenhyphen5ByVvYKOQjtOGfdu7TrExe0FwzquXOxwR7T0FaovO-RLWMxEixgb-DBXoRy5mhCtL-i2Cb6h6aCMV_WtgveERTaK_0TuNQQfNyWPMlOtOb9zalsauKrGb7Juwk67FebAy8Atk/s1458/65B55747-AF47-4810-A381-7B3F61085AD3.png",
-        w: 320, h: 237, origW: 1458, origH: 1079
+        name: "هذا البحر سوف يفيض",
+        folder: "هذا_البحر_سوف_يفيض",
+        labels: ["هذا البحر سوف يفيض", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOUSxMhTGoDz1lJCVamtcbekB0PyAmf8fq1jpbvrnvgNhp9-7QM5TXv-1myE9FkNfWyvs7wULv9HbbXr-XQxRiEn_mxKjBcFcSXA56lWPzfQTA0kxYN3dWhUFwrNDvKUyPdqtEw5maJJBS_BNH9ia5sqU3YoSIUDG24MlgyrdDGDnxHBPUDeoQLcF1apk/s1395/7B061A56-5D45-40C1-A7F5-7293101BE50F.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOUSxMhTGoDz1lJCVamtcbekB0PyAmf8fq1jpbvrnvgNhp9-7QM5TXv-1myE9FkNfWyvs7wULv9HbbXr-XQxRiEn_mxKjBcFcSXA56lWPzfQTA0kxYN3dWhUFwrNDvKUyPdqtEw5maJJBS_BNH9ia5sqU3YoSIUDG24MlgyrdDGDnxHBPUDeoQLcF1apk/s320/7B061A56-5D45-40C1-A7F5-7293101BE50F.png",
+        w: 259, h: 320, origW: 1127, origH: 1395
       },
       {
-        slug: "قصر_مرجان",
-        name: "قصر مرجان",
-        ep: "7",
-        url: "https://hela-drama.online/قصر_مرجان/ep7.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMgTJJQOTRBGV-TEe2WTRl92_bbAZngh3Z1O2TEVRJ4n0qyU6c7G_cf1CDgmhZkx0BAmzAncTd8O-L_zxhahaqd2zP0_hekPCaI1v_jWvJ9raAUKM-wmVuAsYpPNm1ujx2VQFHwA_AQ_LJeBTJgqx88nMDSM8m2pmqIOrvHP5xSpipDomm8uYftbZ-6NQ/s320/1556B8C1-0813-4F8A-9AB5-FD61A7A8FFD6.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMgTJJQOTRBGV-TEe2WTRl92_bbAZngh3Z1O2TEVRJ4n0qyU6c7G_cf1CDgmhZkx0BAmzAncTd8O-L_zxhahaqd2zP0_hekPCaI1v_jWvJ9raAUKM-wmVuAsYpPNm1ujx2VQFHwA_AQ_LJeBTJgqx88nMDSM8m2pmqIOrvHP5xSpipDomm8uYftbZ-6NQ/s1402/1556B8C1-0813-4F8A-9AB5-FD61A7A8FFD6.png",
+        name: "شراب التوت",
+        folder: "شراب_التوت",
+        labels: ["شراب التوت", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxE5pIG3TTXZVX3_jbTvJLNQEkWt9nIvfDthSQ7ndsHsX1ttv6Aj9wxepiS5SCRpsKru-BijuZy1OI2h7DUPL14roB4GWyeVWG9hYZy_yP7RbVHDsH4RAAyiyu_XPI1ayp1XhbXIkFyLpKR-oa14U8S4EQNrJU4w2e3eM-2BcN5dAfxxe7vl3U6eiw48E/s1448/%D8%B4%D8%B1%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AA%D9%88%D8%AA%20HD.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxE5pIG3TTXZVX3_jbTvJLNQEkWt9nIvfDthSQ7ndsHsX1ttv6Aj9wxepiS5SCRpsKru-BijuZy1OI2h7DUPL14roB4GWyeVWG9hYZy_yP7RbVHDsH4RAAyiyu_XPI1ayp1XhbXIkFyLpKR-oa14U8S4EQNrJU4w2e3eM-2BcN5dAfxxe7vl3U6eiw48E/s320/%D8%B4%D8%B1%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AA%D9%88%D8%AA%20HD.png",
+        w: 240, h: 320, origW: 1086, origH: 1448
+      },
+      {
+        name: "حيث تشرق الشمس",
+        folder: "حيث_تشرق_الشمس",
+        labels: ["حيث تشرق الشمس", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYcqWPRW5QuyVJ-uCrMm4SEQ3sCef8NiyocsMYdZSSfFGKI-UnawweNqVSXGfsNs2AkdFw1ioLl3YjD02c200O4-m5wV8l-2VohGrkT8BLuYBu771ikWWOs10vyexYwgzKNW1zvUJqvfznkNqqbveD5ZuaXhT_xP0E-vZaMPSNl8xJfXdtpZUK81EmCqk/s1434/4B0E2852-BDE0-4676-86FE-1684F42424EE.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYcqWPRW5QuyVJ-uCrMm4SEQ3sCef8NiyocsMYdZSSfFGKI-UnawweNqVSXGfsNs2AkdFw1ioLl3YjD02c200O4-m5wV8l-2VohGrkT8BLuYBu771ikWWOs10vyexYwgzKNW1zvUJqvfznkNqqbveD5ZuaXhT_xP0E-vZaMPSNl8xJfXdtpZUK81EmCqk/s320/4B0E2852-BDE0-4676-86FE-1684F42424EE.png",
+        w: 245, h: 320, origW: 1097, origH: 1434
+      },
+      {
+        name: "انت من احببت",
+        folder: "انت_من_احببت",
+        labels: ["انت من احببت", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1hxTQ-VWH16lzZubSaaAiWdGgZvRUwSzof2w0FHr8xLn2vzHJflJ4nOoFknVE8BSYMehfzXzTeUNLjCHf9v7q3_-xokJIc0W6s7a45lAFPx4Ktisa-8ACRIGKskUZ2XShnSYR2MqJTAkNlhXZDgVQGhexFOh_3dT5WSTZR4ftdZKHuXgHk1CDjsNIGBc/s1402/3945EB2C-1544-42E2-B9F3-0B0418B07923.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1hxTQ-VWH16lzZubSaaAiWdGgZvRUwSzof2w0FHr8xLn2vzHJflJ4nOoFknVE8BSYMehfzXzTeUNLjCHf9v7q3_-xokJIc0W6s7a45lAFPx4Ktisa-8ACRIGKskUZ2XShnSYR2MqJTAkNlhXZDgVQGhexFOh_3dT5WSTZR4ftdZKHuXgHk1CDjsNIGBc/s320/3945EB2C-1544-42E2-B9F3-0B0418B07923.png",
         w: 256, h: 320, origW: 1122, origH: 1402
       },
       {
-        slug: "ورود_وذنوب_38",
-        name: "ورود وذنوب",
-        ep: "38",
-        url: "https://hela-drama.online/ورود_وذنوب/ep38.html",
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_404f4nybBsw4OHtIgnUXx0_3NiHpRJCm4wOdW4pECMFklctVVnANYmAbXJZ0eBtSEuC01QU1jXqPXWyA6ieK0xqStGvEMtWfA9nG_4MSFlkvM3kT_ZBbw_iWN5e44nfUzGW26U4MXrpwjqK91hF4sDHlR-eQ0fwoxSdCFIpJahPyjBNaWxAEdNjDj3g/s320/118C3DB1-1983-443E-A233-B280E7DB786E.png",
-        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_404f4nybBsw4OHtIgnUXx0_3NiHpRJCm4wOdW4pECMFklctVVnANYmAbXJZ0eBtSEuC01QU1jXqPXWyA6ieK0xqStGvEMtWfA9nG_4MSFlkvM3kT_ZBbw_iWN5e44nfUzGW26U4MXrpwjqK91hF4sDHlR-eQ0fwoxSdCFIpJahPyjBNaWxAEdNjDj3g/s1536/118C3DB1-1983-443E-A233-B280E7DB786E.png",
+        name: "صيف جاف",
+        folder: "صيف_جاف",
+        labels: ["صيف جاف", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuJ-8ebtd-_brX9rB6VCDVY6-sQV01a7pDlfhHzyUSjwOwPwVn9x5Oi_0gvF2aUT43D4ZtmYMonW85255z12RAjAbODSNvUN3PSYa73hgUqj74tHHXieyS9uWdwYA4ZpWJhhHyJ0-RTieg2F9S2hugayCcEkveZ2IeZWnjEs7kJbz9di_c0QJLFId3lQk/s1696/IMG_5064.jpeg",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuJ-8ebtd-_brX9rB6VCDVY6-sQV01a7pDlfhHzyUSjwOwPwVn9x5Oi_0gvF2aUT43D4ZtmYMonW85255z12RAjAbODSNvUN3PSYa73hgUqj74tHHXieyS9uWdwYA4ZpWJhhHyJ0-RTieg2F9S2hugayCcEkveZ2IeZWnjEs7kJbz9di_c0QJLFId3lQk/s320/IMG_5064.jpeg",
+        w: 242, h: 320, origW: 1284, origH: 1696
+      },
+      {
+        name: "تحت الارض",
+        folder: "تحت_الارض",
+        labels: ["تحت الارض", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4anRqW35__CjDqg6xOsIGMG_JDVJoRVcye13nuKV9v14svW-pXwG11utfj0TP9oNfyoDHP4EJEgrD1DFc6nMxOh0H_qXOobACIcCZ4tlFZVCybpc7-CMUXvqo5idGgxVC15hjJoZaPvBUEBv-80ABnHyIXTnfN9K-iLitgAtx_sSZATidC7ee2oZHySE/s1400/59C1C50B-850D-4FE6-9315-80908076A1F5.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4anRqW35__CjDqg6xOsIGMG_JDVJoRVcye13nuKV9v14svW-pXwG11utfj0TP9oNfyoDHP4EJEgrD1DFc6nMxOh0H_qXOobACIcCZ4tlFZVCybpc7-CMUXvqo5idGgxVC15hjJoZaPvBUEBv-80ABnHyIXTnfN9K-iLitgAtx_sSZATidC7ee2oZHySE/s320/59C1C50B-850D-4FE6-9315-80908076A1F5.png",
+        w: 257, h: 320, origW: 1123, origH: 1400
+      },
+      {
+        name: "حبك نار",
+        folder: "حبك_نار",
+        labels: ["حبك نار", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzlf8e10L7Bewj6MvwQtuhCfgG7fgBmeRqTL6oDOBW_jC3jI9h3cktniKYx3HZXWp1CGy_f54YxK7-MHE5YzUiiz5Ye7pNWzNqgUWya_qo24i_wgGx9hnEh29OGmG4dOnbwEMT_UdJZM8YhwnjDh3O1acLK4gh66xNCIRs8SDTS0-YAGTCeGSXRfPjhl8/s1394/067CC910-C9D9-4667-BAEA-9963D20E9F85.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzlf8e10L7Bewj6MvwQtuhCfgG7fgBmeRqTL6oDOBW_jC3jI9h3cktniKYx3HZXWp1CGy_f54YxK7-MHE5YzUiiz5Ye7pNWzNqgUWya_qo24i_wgGx9hnEh29OGmG4dOnbwEMT_UdJZM8YhwnjDh3O1acLK4gh66xNCIRs8SDTS0-YAGTCeGSXRfPjhl8/s320/067CC910-C9D9-4667-BAEA-9963D20E9F85.png",
+        w: 259, h: 320, origW: 1128, origH: 1394
+      },
+      {
+        name: "حياة الاخرين",
+        folder: "حياة_الاخرين",
+        labels: ["حياة الاخرين", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbxNs-fH6wFK-fXRFoLxn0HrfZB1S-EuI7jM-Wm68BejrManpUBJ6xuVjyQZpqHtkd0BNk_FWFJwqylIAUoO_dyfN1acS8wgjpRvoblzTZg-lXdmgULqF9rboDsTiZqVRBwMTMzxauo67vYw7S1pOnbcZ803Md7Y88gLvpcIvBCAQPStp8CbHkzYX1CBw/s1400/DF024F11-A225-4971-BFAC-329AEFB41F68.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbxNs-fH6wFK-fXRFoLxn0HrfZB1S-EuI7jM-Wm68BejrManpUBJ6xuVjyQZpqHtkd0BNk_FWFJwqylIAUoO_dyfN1acS8wgjpRvoblzTZg-lXdmgULqF9rboDsTiZqVRBwMTMzxauo67vYw7S1pOnbcZ803Md7Y88gLvpcIvBCAQPStp8CbHkzYX1CBw/s320/DF024F11-A225-4971-BFAC-329AEFB41F68.png",
+        w: 257, h: 320, origW: 1123, origH: 1400
+      },
+      {
+        name: "خليفة",
+        folder: "خليفة",
+        labels: ["خليفة", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKwon-gQmyN2cR9gn7-cl-bWUh_6P7pGXhI0SmaEmiFijSv93CfsO0kQLkCclOCTG6MKdl05qdtSGZgPYF4iSfQoQWEuo5GRqAfecc-k_ClEi-uI10J2LePU7dMp_uxdYoHunH_3jB9hPks0tH826p0drao9ENgzrpaRDKa8s96DckOXR8n4F9ciHu9rM/s1672/IMG_4466.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKwon-gQmyN2cR9gn7-cl-bWUh_6P7pGXhI0SmaEmiFijSv93CfsO0kQLkCclOCTG6MKdl05qdtSGZgPYF4iSfQoQWEuo5GRqAfecc-k_ClEi-uI10J2LePU7dMp_uxdYoHunH_3jB9hPks0tH826p0drao9ENgzrpaRDKa8s96DckOXR8n4F9ciHu9rM/s320/IMG_4466.png",
+        w: 320, h: 180, origW: 1672, origH: 941
+      },
+      {
+        name: "نصف الام",
+        folder: "نصف_الام",
+        labels: ["نصف الام", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgntFnjNSds3pH1AJHYY7uLzcKw3R_S594GMkkszp83ZdPN-MRE57WRe_7ZEOPCiJUyQ8ouVUvV6u1nnCQdXrQGEk-i69Qk-XBG22TiWAGxcNHcSfTe7XxBhyphenhyphenkACWNpgwPLSVdkDrOMzSb-2weA-Hhg-Ju8BNo9KxbgHRYgoaMN-mUczVcnWv9hbuhx19o/s1536/%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%A7%D9%85%20%D9%85%D8%B9%D8%AF%D9%84.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgntFnjNSds3pH1AJHYY7uLzcKw3R_S594GMkkszp83ZdPN-MRE57WRe_7ZEOPCiJUyQ8ouVUvV6u1nnCQdXrQGEk-i69Qk-XBG22TiWAGxcNHcSfTe7XxBhyphenhyphenkACWNpgwPLSVdkDrOMzSb-2weA-Hhg-Ju8BNo9KxbgHRYgoaMN-mUczVcnWv9hbuhx19o/s320/%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%A7%D9%85%20%D9%85%D8%B9%D8%AF%D9%84.png",
         w: 213, h: 320, origW: 1024, origH: 1536
+      },
+      {
+        name: "الكرامة",
+        folder: "الكرامة",
+        labels: ["الكرامة", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZj8qQaYyZkH7_STjgc5N6vaoRrUJ41sI2e_Ku4vmNo36ythyphenhyphenNFmjrhyphenhyphen5ByVvYKOQjtOGfdu7TrExe0FwzquXOxwR7T0FaovO-RLWMxEixgb-DBXoRy5mhCtL-i2Cb6h6aCMV_WtgveERTaK_0TuNQQfNyWPMlOtOb9zalsauKrGb7Juwk67FebAy8Atk/s1458/65B55747-AF47-4810-A381-7B3F61085AD3.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZj8qQaYyZkH7_STjgc5N6vaoRrUJ41sI2e_Ku4vmNo36ythyphenhyphenNFmjrhyphenhyphen5ByVvYKOQjtOGfdu7TrExe0FwzquXOxwR7T0FaovO-RLWMxEixgb-DBXoRy5mhCtL-i2Cb6h6aCMV_WtgveERTaK_0TuNQQfNyWPMlOtOb9zalsauKrGb7Juwk67FebAy8Atk/s320/65B55747-AF47-4810-A381-7B3F61085AD3.png",
+        w: 320, h: 237, origW: 1458, origH: 1079
+      },
+      {
+        name: "قصر مرجان",
+        folder: "قصر_مرجان",
+        labels: ["قصر مرجان", "مسلسلات"],
+        href: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMgTJJQOTRBGV-TEe2WTRl92_bbAZngh3Z1O2TEVRJ4n0qyU6c7G_cf1CDgmhZkx0BAmzAncTd8O-L_zxhahaqd2zP0_hekPCaI1v_jWvJ9raAUKM-wmVuAsYpPNm1ujx2VQFHwA_AQ_LJeBTJgqx88nMDSM8m2pmqIOrvHP5xSpipDomm8uYftbZ-6NQ/s1402/1556B8C1-0813-4F8A-9AB5-FD61A7A8FFD6.png",
+        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMgTJJQOTRBGV-TEe2WTRl92_bbAZngh3Z1O2TEVRJ4n0qyU6c7G_cf1CDgmhZkx0BAmzAncTd8O-L_zxhahaqd2zP0_hekPCaI1v_jWvJ9raAUKM-wmVuAsYpPNm1ujx2VQFHwA_AQ_LJeBTJgqx88nMDSM8m2pmqIOrvHP5xSpipDomm8uYftbZ-6NQ/s320/1556B8C1-0813-4F8A-9AB5-FD61A7A8FFD6.png",
+        w: 256, h: 320, origW: 1122, origH: 1402
       }
     ];
 
-    const showSelect = document.getElementById("showSelect");
-    const episodeInput = document.getElementById("episodeInput");
-    const postTitle = document.getElementById("postTitle");
-    const watchUrl = document.getElementById("watchUrl");
-    const imgSrc = document.getElementById("imgSrc");
-    const imgHref = document.getElementById("imgHref");
-    const outputHtml = document.getElementById("outputHtml");
-    const livePreview = document.getElementById("livePreview");
-    const statusMsg = document.getElementById("statusMsg");
+    const seriesSelect = document.getElementById("seriesSelect");
+    const epNumberInput = document.getElementById("epNumberInput");
+    const descInput = document.getElementById("descInput");
+    const htmlOutput = document.getElementById("htmlOutput");
+    const previewArea = document.getElementById("previewArea");
+    const statusBox = document.getElementById("statusBox");
+    const linkPreviewText = document.getElementById("linkPreviewText");
 
-    // حفظ واسترجاع Client ID و Blog ID محلياً
-    const clientIdEl = document.getElementById("clientId");
-    const blogIdEl = document.getElementById("blogId");
-    clientIdEl.value = localStorage.getItem("hela_client_id") || "";
-    blogIdEl.value = localStorage.getItem("hela_blog_id") || "";
-
-    clientIdEl.addEventListener("input", () => localStorage.setItem("hela_client_id", clientIdEl.value.trim()));
-    blogIdEl.addEventListener("input", () => localStorage.setItem("hela_blog_id", blogIdEl.value.trim()));
-
-    DRAMA_ITEMS.forEach((item, idx) => {
+    SERIES_LIST.forEach((s, idx) => {
       const opt = document.createElement("option");
       opt.value = idx;
-      opt.textContent = `${item.name} — الحلقة ${item.ep}`;
-      showSelect.appendChild(opt);
+      opt.textContent = s.name;
+      seriesSelect.appendChild(opt);
     });
 
-    function loadSelectedItem() {
-      const item = DRAMA_ITEMS[showSelect.value];
-      episodeInput.value = item.ep;
-      watchUrl.value = item.url;
-      imgSrc.value = item.src;
-      imgHref.value = item.href;
-      postTitle.value = `${item.name} الحلقة ${item.ep} مترجمة`;
-      generatePostHtml();
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function generatePostHtml() {
-      const item = DRAMA_ITEMS[showSelect.value] || {};
-      const epVal = episodeInput.value.trim();
-      const titleVal = postTitle.value.trim();
-      const urlVal = watchUrl.value.trim();
-      const srcVal = imgSrc.value.trim();
-      const hrefVal = imgHref.value.trim();
-      const w = item.w || 320;
-      const h = item.h || 240;
-      const origW = item.origW || 1200;
-      const origH = item.origH || 900;
-
-      const html = `<p>&nbsp;</p><div class="separator" style="clear: both; text-align: center;"><a href="${hrefVal}" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="${origH}" data-original-width="${origW}" height="${h}" src="${srcVal}" width="${w}" alt="${titleVal}" /></a></div><div class="separator" style="clear: both; text-align: center;"><a href="${urlVal}">مشاهدة الان — الحلقة ${epVal}</a></div>`;
-
-      outputHtml.value = html;
-      livePreview.innerHTML = html;
-      statusMsg.textContent = `تم توليد الكود بنجاح: ${titleVal}`;
+    function formatDescriptionHtml(rawText) {
+      const trimmed = rawText.trim();
+      if (!trimmed) return "";
+      const paragraphs = trimmed.split(/\n\s*\n/);
+      return paragraphs
+        .map(p => {
+          const cleanLines = escapeHtml(p.trim()).replace(/\n/g, "<br />");
+          return `<p dir="rtl" style="-webkit-text-stroke-color: rgb(0, 0, 0); -webkit-text-stroke-width: 0px; font-family: &quot;Times New Roman&quot;; font-feature-settings: normal; font-kerning: auto; font-optical-sizing: auto; font-size-adjust: none; font-size: 20px; font-style: normal; font-variant-alternates: normal; font-variant-caps: normal; font-variant-east-asian: normal; font-variant-emoji: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-position: normal; font-variant: normal; font-variation-settings: normal; font-width: normal; line-height: normal; margin: 0px 0px 12px;"><span style="font-kerning: none;">${cleanLines}</span></p>`;
+        })
+        .join("");
     }
 
-    function copyCode() {
-      outputHtml.select();
-      document.execCommand("copy");
-      statusMsg.textContent = "تم نسخ كود HTML إلى الحافظة.";
+    function buildPostPayload() {
+      const series = SERIES_LIST[seriesSelect.value] || SERIES_LIST[0];
+      const epNum = Math.max(1, parseInt(epNumberInput.value, 10) || 1);
+      const episodeUrl = `https://hela-drama.online/${series.folder}/ep${epNum}.html`;
+      const title = `مسلسل ${series.name} الحلقة ${epNum} مترجمة`;
+      const descHtml = formatDescriptionHtml(descInput.value);
+
+      const posterAndButton =
+        `<p></p><div class="separator" style="clear: both; text-align: center;"><a href="${series.href}" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="${series.origH}" data-original-width="${series.origW}" height="${series.h}" src="${series.src}" width="${series.w}" /></a></div><br />&nbsp;<a href="${episodeUrl}">مشاهدة الان&nbsp;</a><p></p>`;
+
+      const content = posterAndButton + descHtml + `<div><span style="font-kerning: none;"><br /></span></div>`;
+
+      return {
+        title,
+        content,
+        labels: series.labels,
+        episodeUrl
+      };
     }
 
-    function publishToBlogger() {
-      const clientId = clientIdEl.value.trim();
-      const blogId = blogIdEl.value.trim();
-      const title = postTitle.value.trim();
-      const content = outputHtml.value.trim();
-      const labels = document.getElementById("labelsInput").value
-        .split(",")
-        .map(s => s.trim())
-        .filter(Boolean);
+    function refreshBuilder() {
+      const payload = buildPostPayload();
+      linkPreviewText.textContent = `Watch URL: ${payload.episodeUrl}`;
+      htmlOutput.value = payload.content;
+      previewArea.innerHTML = payload.content;
+    }
 
-      if (!clientId || !blogId) {
-        statusMsg.textContent = "يرجى إدخال Client ID و Blog ID أولاً.";
-        return;
-      }
-      if (!content) {
-        statusMsg.textContent = "كود التدوينة فارغ.";
-        return;
-      }
+    function copyOutput() {
+      refreshBuilder();
+      navigator.clipboard?.writeText(htmlOutput.value).then(() => {
+        statusBox.textContent = "تم نسخ كود HTML.";
+      }).catch(() => {
+        htmlOutput.select();
+        document.execCommand("copy");
+        statusBox.textContent = "تم نسخ كود HTML.";
+      });
+    }
 
+    function generateAndPublish() {
+      refreshBuilder();
+      const payload = buildPostPayload();
       const redirectUri = window.location.href.split("#")[0];
       const scope = encodeURIComponent("https://www.googleapis.com/auth/blogger");
-      const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token&scope=${scope}`;
+      const authUrl =
+        `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(BLOGGER_CONFIG.clientId)}` +
+        `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+        `&response_type=token&scope=${scope}`;
 
-      sessionStorage.setItem("pending_blogger_post", JSON.stringify({ blogId, title, content, labels }));
-      statusMsg.textContent = "جاري التحويل إلى صفحة تسجيل الدخول بحساب Google...";
+      sessionStorage.setItem("pending_blogger_payload", JSON.stringify({
+        blogId: BLOGGER_CONFIG.blogId,
+        title: payload.title,
+        content: payload.content,
+        labels: payload.labels
+      }));
+
+      statusBox.textContent = "جاري التحويل إلى Google لتأكيد النشر...";
       window.location.href = authUrl;
     }
 
-    // التقاط التوكن بعد العودة من Google OAuth ونشر التدوينة تلقائياً
     window.addEventListener("load", async () => {
-      showSelect.addEventListener("change", loadSelectedItem);
-      [episodeInput, postTitle, watchUrl, imgSrc, imgHref].forEach(el => el.addEventListener("input", generatePostHtml));
-      loadSelectedItem();
+      seriesSelect.addEventListener("change", refreshBuilder);
+      epNumberInput.addEventListener("input", refreshBuilder);
+      descInput.addEventListener("input", refreshBuilder);
+      refreshBuilder();
 
       const hash = window.location.hash;
-      const pendingRaw = sessionStorage.getItem("pending_blogger_post");
-      if (hash && hash.includes("access_token=") && pendingRaw) {
+      const savedPayload = sessionStorage.getItem("pending_blogger_payload");
+      if (hash && hash.includes("access_token=") && savedPayload) {
         const params = new URLSearchParams(hash.substring(1));
         const accessToken = params.get("access_token");
-        const postData = JSON.parse(pendingRaw);
-        sessionStorage.removeItem("pending_blogger_post");
+        const data = JSON.parse(savedPayload);
+        sessionStorage.removeItem("pending_blogger_payload");
         history.replaceState(null, "", window.location.pathname + window.location.search);
 
-        statusMsg.textContent = "تم تسجيل الدخول، جاري نشر التدوينة على بلوجر...";
+        statusBox.textContent = "جاري نشر المقال على بلوجر...";
         try {
-          const res = await fetch(`https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(postData.blogId)}/posts/`, {
+          const resp = await fetch(`https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(data.blogId)}/posts/`, {
             method: "POST",
             headers: {
               "Authorization": `Bearer ${accessToken}`,
@@ -456,19 +459,19 @@
             },
             body: JSON.stringify({
               kind: "blogger#post",
-              title: postData.title,
-              content: postData.content,
-              labels: postData.labels
+              title: data.title,
+              content: data.content,
+              labels: data.labels
             })
           });
-          const data = await res.json();
-          if (res.ok) {
-            statusMsg.textContent = `تم النشر بنجاح! رابط التدوينة: ${data.url || "تم الحفظ في بلوجر"}`;
+          const result = await resp.json();
+          if (resp.ok) {
+            statusBox.textContent = `تم نشر المقال بنجاح: ${data.title} — ${result.url || ""}`;
           } else {
-            statusMsg.textContent = `فشل النشر: ${data.error?.message || "تحقق من Blog ID وتفعيل Blogger API"}`;
+            statusBox.textContent = `خطأ أثناء النشر: ${result.error?.message || "تحقق من الصلاحيات و Blog ID"}`;
           }
         } catch (err) {
-          statusMsg.textContent = `خطأ في الاتصال: ${err.message}`;
+          statusBox.textContent = `خطأ في الاتصال: ${err.message}`;
         }
       }
     });
