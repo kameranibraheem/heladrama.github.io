@@ -33,6 +33,7 @@ textarea{min-height:145px;resize:vertical;line-height:1.8}
 .sidebar .close{position:absolute;top:12px;left:14px;background:#333;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:18px;cursor:pointer}
 .sidebar h2{color:#ff3030;margin:35px 0 12px}
 .sidebar p,.custom-note{font-size:12px;color:#aaa;line-height:1.8;margin:8px 0}
+.sidebar-panel{margin-top:12px;padding-top:10px;border-top:1px solid #2b2b2b}
 .overlay{display:none;position:fixed;inset:0;background:#0009;z-index:25}
 .overlay.show{display:block}
 @media(max-width:520px){body{padding:60px 9px 14px}}
@@ -54,21 +55,38 @@ textarea{min-height:145px;resize:vertical;line-height:1.8}
 <button type="button" class="menu-toggle" id="menuToggle">☰ القائمة</button>
 <div class="overlay" id="overlay"></div>
 <aside class="sidebar" id="sidebar">
-<button type="button" class="close" id="closeSidebar">✕</button>
-<h2>القائمة الجانبية</h2>
-<button type="button" class="secondary" id="showAddSeries">＋ إضافة مسلسل</button>
-<section id="addSeriesSection" style="display:none">
-<label for="newSeriesName">اسم المسلسل</label>
-<input id="newSeriesName" type="text" placeholder="اسم المسلسل">
-<label for="newSeriesUrl">رابط الفيديو</label>
-<input id="newSeriesUrl" type="url" placeholder="رابط يحتوي على e01 أو e1">
-<label for="newSeriesFolder">اسم مجلد المسلسل في GitHub</label>
-<input id="newSeriesFolder" type="text" placeholder="مثال: المدينة_البعيدة">
-<div class="custom-note">أدخل رابط حلقة واحدة يتضمن رقم الحلقة مثل e01. سيتغير هذا الرقم تلقائياً عند تغيير رقم الحلقة في المولد، مع الحفاظ على بقية الرابط.</div>
-<button type="button" class="primary" id="saveSeries">إضافة إلى قائمة المسلسلات</button>
-<div class="status" id="addSeriesStatus"></div>
-</section>
+  <button type="button" class="close" id="closeSidebar">✕</button>
+  <h2>القائمة الجانبية</h2>
+
+  <button type="button" class="secondary" id="showAddSeries">＋ إضافة مسلسل جديد</button>
+  <section id="addSeriesSection" class="sidebar-panel" style="display:none">
+    <label for="newSeriesName">اسم المسلسل</label>
+    <input id="newSeriesName" type="text" placeholder="اسم المسلسل">
+    <label for="newSeriesUrl">رابط الفيديو</label>
+    <input id="newSeriesUrl" type="url" placeholder="رابط يحتوي على e01 أو e1">
+    <label for="newSeriesFolder">اسم مجلد المسلسل في GitHub</label>
+    <input id="newSeriesFolder" type="text" placeholder="مثال: المدينة_البعيدة">
+    <div class="custom-note">أدخل رابط حلقة واحدة يتضمن رقم الحلقة مثل e01. سيتغير هذا الرقم تلقائياً عند تغيير رقم الحلقة في المولد، مع الحفاظ على بقية الرابط.</div>
+    <button type="button" class="primary" id="saveSeries">إضافة إلى قائمة المسلسلات</button>
+    <div class="status" id="addSeriesStatus"></div>
+  </section>
+
+  <button type="button" class="secondary" id="showEditSeries">✎ تعديل مسلسل موجود</button>
+  <section id="editSeriesSection" class="sidebar-panel" style="display:none">
+    <label for="editSeriesSelect">اختر المسلسل المراد تعديله</label>
+    <select id="editSeriesSelect"></select>
+    <label for="editSeriesName">الاسم الجديد للمسلسل</label>
+    <input id="editSeriesName" type="text" placeholder="اسم المسلسل">
+    <label for="editSeriesUrl">رابط الفيديو الجديد</label>
+    <input id="editSeriesUrl" type="url" placeholder="رابط يحتوي على e01 أو e1">
+    <label for="editSeriesFolder">اسم مجلد المسلسل في GitHub</label>
+    <input id="editSeriesFolder" type="text" placeholder="مثال: المدينة_البعيدة">
+    <div class="custom-note">يمكنك تعديل اسم المسلسل أو رابطه أو المجلد الخاص به ثم الضغط على حفظ التعديلات.</div>
+    <button type="button" class="primary" id="saveEditSeries">حفظ التعديلات</button>
+    <div class="status" id="editSeriesStatus"></div>
+  </section>
 </aside>
+
 <div class="container">
   <div class="logo">HELA DRAMA</div>
   <div class="subtitle">مولّد صفحات المشاهدة الذكي</div>
@@ -129,7 +147,7 @@ textarea{min-height:145px;resize:vertical;line-height:1.8}
 </div>
 
 <script>
-const seriesList = [
+const defaultSeriesList = [
   {name:"أخي",folder:"أخي",base:"https://w.anaplayer.online/albaplayer/a-b-i-2026-s01e",suffix:""},
   {name:"إسطنبول رأساً على عقب",folder:"إسطنبول_رأساً_على_عقب",base:"https://w.anaplayer.online/albaplayer/alti-ustu-istanbul-2026-s01e",suffix:"/?serv=0"},
   {name:"أشرف تيك",folder:"أشرف_تيك",base:"https://w.anaplayer.online/albaplayer/esref-tek-2026-s01e",suffix:""},
@@ -155,23 +173,64 @@ const seriesList = [
   {name:"هذا البحر سوف يفيض",folder:"هذا_البحر_سوف_يفيض",base:"https://w.anaplayer.online/albaplayer/tasacak-bu-deniz-2025-s01e",suffix:"/?serv=0"},
   {name:"ورد وذنوب",folder:"ورد_وذنوب",base:"https://w.anaplayer.online/albaplayer/guller-ve-gunahlar-2025-s01e",suffix:"/?serv=0"}
 ];
-const CUSTOM_SERIES_KEY="helaDramaCustomSeriesV1";
-function loadCustomSeries(){
+
+const SERIES_LIST_KEY = "helaDramaSeriesListV2";
+const CUSTOM_SERIES_KEY = "helaDramaCustomSeriesV1";
+
+function loadSeriesList(){
   try{
-    const data=JSON.parse(localStorage.getItem(CUSTOM_SERIES_KEY)||"[]");
-    return Array.isArray(data)?data.filter(x=>x&&typeof x.name==="string"&&typeof x.base==="string"&&typeof x.suffix==="string"):[];
-  }catch(e){return [];}
+    const saved = JSON.parse(localStorage.getItem(SERIES_LIST_KEY));
+    if(Array.isArray(saved) && saved.length > 0){
+      return saved.filter(x => x && typeof x.name === "string" && typeof x.base === "string" && typeof x.suffix === "string");
+    }
+    const oldCustom = JSON.parse(localStorage.getItem(CUSTOM_SERIES_KEY) || "[]");
+    const validCustom = Array.isArray(oldCustom)
+      ? oldCustom.filter(x => x && typeof x.name === "string" && typeof x.base === "string" && typeof x.suffix === "string")
+      : [];
+    return [...defaultSeriesList, ...validCustom];
+  }catch(e){
+    return [...defaultSeriesList];
+  }
 }
-const customSeries=loadCustomSeries();
-seriesList.push(...customSeries);
+
+function persistSeriesList(){
+  localStorage.setItem(SERIES_LIST_KEY, JSON.stringify(seriesList));
+}
+
+const seriesList = loadSeriesList();
 
 const $ = id => document.getElementById(id);
 const select = $("series");
-function refreshSeriesOptions(index=0){
-  select.innerHTML="";
-  seriesList.forEach((s,i)=>{const o=document.createElement("option");o.value=i;o.textContent=s.name;select.appendChild(o);});
-  select.selectedIndex=Math.min(Math.max(0,index),seriesList.length-1);
+const editSelect = $("editSeriesSelect");
+
+function refreshSeriesOptions(index = 0){
+  select.innerHTML = "";
+  editSelect.innerHTML = "";
+  seriesList.forEach((s, i) => {
+    const o1 = document.createElement("option");
+    o1.value = i;
+    o1.textContent = s.name;
+    select.appendChild(o1);
+
+    const o2 = document.createElement("option");
+    o2.value = i;
+    o2.textContent = s.name;
+    editSelect.appendChild(o2);
+  });
+  const safeIndex = Math.min(Math.max(0, index), seriesList.length - 1);
+  select.selectedIndex = safeIndex;
+  editSelect.selectedIndex = safeIndex;
+  fillEditForm(safeIndex);
 }
+
+function fillEditForm(index){
+  const s = seriesList[Number(index)];
+  if(!s) return;
+  $("editSeriesName").value = s.name;
+  $("editSeriesUrl").value = s.base + "01" + s.suffix;
+  $("editSeriesFolder").value = s.folder || s.name.trim().replace(/\s+/g, "_");
+}
+
 refreshSeriesOptions();
 
 function episodeNumber(){return Math.max(1,parseInt($("episode").value,10)||1);}
@@ -190,22 +249,91 @@ function closeSidebar(){sidebar.classList.remove("open");$("overlay").classList.
 $("menuToggle").addEventListener("click",()=>{sidebar.classList.add("open");$("overlay").classList.add("show");});
 $("closeSidebar").addEventListener("click",closeSidebar);
 $("overlay").addEventListener("click",closeSidebar);
-$("showAddSeries").addEventListener("click",()=>{$("addSeriesSection").style.display=$("addSeriesSection").style.display==="none"?"block":"none";});
+
+$("showAddSeries").addEventListener("click",()=>{
+  const isHidden = $("addSeriesSection").style.display === "none";
+  $("addSeriesSection").style.display = isHidden ? "block" : "none";
+  if(isHidden) $("editSeriesSection").style.display = "none";
+});
+
+$("showEditSeries").addEventListener("click",()=>{
+  const isHidden = $("editSeriesSection").style.display === "none";
+  $("editSeriesSection").style.display = isHidden ? "block" : "none";
+  if(isHidden){
+    $("addSeriesSection").style.display = "none";
+    editSelect.selectedIndex = select.selectedIndex;
+    fillEditForm(editSelect.value);
+    $("editSeriesStatus").textContent = "";
+  }
+});
+
+editSelect.addEventListener("change", () => {
+  fillEditForm(editSelect.value);
+  $("editSeriesStatus").textContent = "";
+});
+
+function parseSeriesUrl(url, statusEl){
+  let parsed;
+  try{ parsed = new URL(url); }catch(e){ statusEl.textContent = "أدخل رابطاً صحيحاً."; return null; }
+  if(!["https:","http:"].includes(parsed.protocol)){
+    statusEl.textContent = "الرابط يجب أن يبدأ بـ https:// أو http://";
+    return null;
+  }
+  const match = url.match(/[eE](\d{1,3})/);
+  if(!match){
+    statusEl.textContent = "يجب أن يحتوي الرابط على رقم الحلقة بصيغة e01 أو e1.";
+    return null;
+  }
+  const start = match.index + 1;
+  return {
+    base: url.slice(0, start),
+    suffix: url.slice(start + match[0].length)
+  };
+}
+
 $("saveSeries").addEventListener("click",()=>{
-  const name=$("newSeriesName").value.trim(),url=$("newSeriesUrl").value.trim(),folder=$("newSeriesFolder").value.trim()||name.replace(/\s+/g,"_"),status=$("addSeriesStatus");
+  const name=$("newSeriesName").value.trim(),
+        url=$("newSeriesUrl").value.trim(),
+        folder=$("newSeriesFolder").value.trim()||name.replace(/\s+/g,"_"),
+        status=$("addSeriesStatus");
   if(!name){status.textContent="اكتب اسم المسلسل.";return;}
-  let parsed;try{parsed=new URL(url);}catch(e){status.textContent="أدخل رابطاً صحيحاً.";return;}
-  if(!["https:","http:"].includes(parsed.protocol)){status.textContent="الرابط يجب أن يبدأ بـ https:// أو http://";return;}
-  const match=url.match(/[eE](\d{1,3})/);
-  if(!match){status.textContent="يجب أن يحتوي الرابط على رقم الحلقة بصيغة e01 أو e1.";return;}
-  if(seriesList.some(s=>s.name.trim().toLowerCase()===name.toLowerCase())){status.textContent="هذا المسلسل موجود بالفعل.";return;}
-  const start=match.index+1, item={name,base:url.slice(0,start),suffix:url.slice(start+match[0].length),folder};
-  customSeries.push(item);
-  try{localStorage.setItem(CUSTOM_SERIES_KEY,JSON.stringify(customSeries));}
-  catch(e){customSeries.pop();status.textContent="تعذر حفظ المسلسل في المتصفح.";return;}
-  seriesList.push(item);refreshSeriesOptions(seriesList.length-1);updateFields();
+  const parsedUrl = parseSeriesUrl(url, status);
+  if(!parsedUrl) return;
+  if(seriesList.some(s=>s.name.trim().toLowerCase()===name.toLowerCase())){
+    status.textContent="هذا المسلسل موجود بالفعل.";return;
+  }
+  const item={name,base:parsedUrl.base,suffix:parsedUrl.suffix,folder};
+  seriesList.push(item);
+  try{ persistSeriesList(); }
+  catch(e){ seriesList.pop(); status.textContent="تعذر حفظ المسلسل في المتصفح."; return; }
+  refreshSeriesOptions(seriesList.length-1);
+  updateFields();
   $("newSeriesName").value="";$("newSeriesUrl").value="";$("newSeriesFolder").value="";
   status.textContent="تمت إضافة المسلسل وحفظه في قائمة المولد.";
+  closeSidebar();
+});
+
+$("saveEditSeries").addEventListener("click", () => {
+  const idx = Number(editSelect.value);
+  const name = $("editSeriesName").value.trim();
+  const url = $("editSeriesUrl").value.trim();
+  const folder = $("editSeriesFolder").value.trim() || name.replace(/\s+/g, "_");
+  const status = $("editSeriesStatus");
+
+  if(!name){ status.textContent = "اكتب اسم المسلسل."; return; }
+  const parsedUrl = parseSeriesUrl(url, status);
+  if(!parsedUrl) return;
+  const duplicate = seriesList.some((s, i) => i !== idx && s.name.trim().toLowerCase() === name.toLowerCase());
+  if(duplicate){ status.textContent = "يوجد مسلسل آخر بنفس هذا الاسم."; return; }
+
+  const previous = {...seriesList[idx]};
+  seriesList[idx] = { name, base: parsedUrl.base, suffix: parsedUrl.suffix, folder };
+  try{ persistSeriesList(); }
+  catch(e){ seriesList[idx] = previous; status.textContent = "تعذر حفظ التعديلات في المتصفح."; return; }
+
+  refreshSeriesOptions(idx);
+  updateFields();
+  status.textContent = "تم حفظ تعديلات المسلسل والرابط بنجاح.";
   closeSidebar();
 });
 
